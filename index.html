@@ -736,8 +736,46 @@
       msgBox.classList.remove("hidden");
     }
 
-    loadUserDatabase();
-    applyLanguage();
+async function syncCatalogFromJson() {
+  try {
+    const res = await fetch("./catalog.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data.items) || !data.items.length) return;
+
+    for (const item of data.items) {
+      const existing = smoothies.find((s) => s.id === item.id);
+      if (existing) {
+        existing.name = item.name;
+        existing.price = item.amountCents / 100;
+        existing.category = item.category || existing.category;
+        if (item.bg) existing.bg = item.bg;
+        if (Array.isArray(item.colors)) existing.colors = item.colors;
+      }
+      if (item.i18n) {
+        for (const lang of ["de", "en", "nl"]) {
+          if (item.i18n[lang] && I18N[lang]?.items) {
+            I18N[lang].items[item.id] = item.i18n[lang];
+          }
+        }
+      }
+    }
+
+    if (typeof freeDeliveryThreshold !== "undefined" && typeof data.freeDeliveryThresholdCents === "number") {
+      freeDeliveryThreshold = data.freeDeliveryThresholdCents / 100;
+    }
+    if (typeof deliveryFee !== "undefined" && typeof data.deliveryFeeCents === "number") {
+      deliveryFee = data.deliveryFeeCents / 100;
+    }
+
+    if (typeof renderProducts === "function") renderProducts();
+    if (typeof renderCart === "function") renderCart();
+  } catch (_) {}
+}
+
+loadUserDatabase();
+applyLanguage();
+syncCatalogFromJson();
   </script>
 </body>
 </html>
