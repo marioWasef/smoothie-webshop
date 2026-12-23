@@ -238,9 +238,18 @@
         <button id="checkout-btn" type="button" disabled class="w-full mt-2 py-3 rounded-full bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
           Bestellung absenden
         </button>
-        <p id="checkout-msg" class="hidden text-center text-xs font-semibold text-emerald-800 bg-emerald-100 rounded-xl px-3 py-2.5">
-          Bestellung vorgemerkt! (Demo-Bestellbestätigung für mein-shop-projekt)
-        </p>
+        <div id="checkout-msg" class="hidden text-center text-xs bg-emerald-100 rounded-xl px-3 py-3 space-y-2">
+          <p id="checkout-msg-text" class="font-semibold text-emerald-900"></p>
+          <a
+            id="revolut-pay-link"
+            href="https://revolut.me/mario_w95"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block w-full py-2.5 rounded-full bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition"
+          >
+            Jetzt per Revolut bezahlen
+          </a>
+        </div>
       </div>
     </aside>
   </div>
@@ -286,7 +295,8 @@
         deliveryLabel: "Lieferung",
         free: "Kostenlos",
         checkoutBtn: "Bestellung absenden",
-        checkoutMsg: "Bestellung vorgemerkt! (Demo-Bestellbestätigung für mein-shop-projekt)",
+        checkoutMsg: "Bestellung vorgemerkt! Bitte überweise den Betrag:",
+        revolutBtn: "Jetzt per Revolut bezahlen",
         closeAria: "Schließen",
         footer: ["Impressum", "Kontakt", "Online-Hosting"],
         info: {
@@ -334,7 +344,8 @@
         deliveryLabel: "Delivery",
         free: "Free",
         checkoutBtn: "Place order",
-        checkoutMsg: "Order noted! (Demo confirmation for mein-shop-projekt)",
+        checkoutMsg: "Order noted! Please transfer the total amount:",
+        revolutBtn: "Pay now with Revolut",
         closeAria: "Close",
         footer: ["Imprint", "Contact", "Hosting"],
         info: {
@@ -382,7 +393,8 @@
         deliveryLabel: "Bezorging",
         free: "Gratis",
         checkoutBtn: "Bestelling plaatsen",
-        checkoutMsg: "Bestelling genoteerd! (Demobevestiging voor mein-shop-projekt)",
+        checkoutMsg: "Bestelling genoteerd! Maak het totaalbedrag over:",
+        revolutBtn: "Nu betalen met Revolut",
         closeAria: "Sluiten",
         footer: ["Colofon", "Contact", "Hosting"],
         info: {
@@ -515,6 +527,7 @@
     let searchQuery = "";
     let cart = [];
     let selectedId = null;
+    let lastTotal = null;
     let toastTimeout = null;
 
     const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
@@ -582,7 +595,10 @@
       document.getElementById("subtotal-label").textContent = tr.subtotalLabel;
       document.getElementById("delivery-label").textContent = tr.deliveryLabel;
       document.getElementById("checkout-btn").textContent = tr.checkoutBtn;
-      document.getElementById("checkout-msg").textContent = tr.checkoutMsg;
+      document.getElementById("revolut-pay-link").textContent = tr.revolutBtn;
+      if (lastTotal !== null) {
+        document.getElementById("checkout-msg-text").textContent = `${tr.checkoutMsg} ${formatEUR(lastTotal)}`;
+      }
 
       renderProducts();
       renderCart();
@@ -658,6 +674,7 @@
     }
 
     function addToCart(id) {
+      lastTotal = null;
       document.getElementById("checkout-msg").classList.add("hidden");
       const found = cart.find((i) => i.id === id);
       if (found) found.qty += 1;
@@ -773,6 +790,16 @@
     });
 
     document.getElementById("checkout-btn").addEventListener("click", () => {
+      const subtotal = cart.reduce((acc, i) => {
+        const s = smoothies.find((p) => p.id === i.id);
+        return acc + (s ? s.price * i.qty : 0);
+      }, 0);
+      const total = subtotal >= 18 ? subtotal : subtotal + 2.90;
+      lastTotal = total;
+
+      document.getElementById("checkout-msg-text").textContent = `${t().checkoutMsg} ${formatEUR(total)}`;
+      document.getElementById("revolut-pay-link").textContent = t().revolutBtn;
+
       cart = [];
       renderCart();
       document.getElementById("checkout-msg").classList.remove("hidden");
