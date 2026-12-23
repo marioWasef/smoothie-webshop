@@ -20,7 +20,7 @@
       "id": 2,
       "name": "Matcha Mint Energy",
       "category": "Frucht & Grün",
-      "amountCents": 590,
+      "amountCents": 690,
       "bg": "from-emerald-100 to-teal-100",
       "colors": ["#34d399", "#059669", "#a7f3d0"],
       "i18n": {
