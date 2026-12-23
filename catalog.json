@@ -1,0 +1,85 @@
+{
+  "currency": "eur",
+  "freeDeliveryThresholdCents": 1800,
+  "deliveryFeeCents": 290,
+  "items": [
+    {
+      "id": 1,
+      "name": "Berry Whey Boost",
+      "category": "Protein-Smoothies",
+      "amountCents": 640,
+      "bg": "from-pink-100 to-rose-100",
+      "colors": ["#fb7185", "#9333ea", "#fda4af"],
+      "i18n": {
+        "de": { "category": "Protein-Smoothies", "tag": "32 g Protein", "flavor": "Himbeere · Banane · Hafer", "desc": "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." },
+        "en": { "category": "Protein-Smoothies", "tag": "32 g protein", "flavor": "Raspberry · Banana · Oats", "desc": "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein." },
+        "nl": { "category": "Protein-Smoothies", "tag": "32 g eiwit", "flavor": "Framboos · Banaan · Haver", "desc": "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten." }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Matcha Mint Energy",
+      "category": "Frucht & Grün",
+      "amountCents": 590,
+      "bg": "from-emerald-100 to-teal-100",
+      "colors": ["#34d399", "#059669", "#a7f3d0"],
+      "i18n": {
+        "de": { "category": "Frucht & Grün", "tag": "Grüner Kick", "flavor": "Matcha · Minze · Kokos", "desc": "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." },
+        "en": { "category": "Frucht & Grün", "tag": "Green kick", "flavor": "Matcha · Mint · Coconut", "desc": "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine." },
+        "nl": { "category": "Frucht & Grün", "tag": "Groene kick", "flavor": "Matcha · Munt · Kokos", "desc": "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne." }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Mango Maracuja Glow",
+      "category": "Frucht & Grün",
+      "amountCents": 550,
+      "bg": "from-amber-100 to-orange-100",
+      "colors": ["#fbbf24", "#f97316", "#fde68a"],
+      "i18n": {
+        "de": { "category": "Frucht & Grün", "tag": "Vitamin C", "flavor": "Mango · Maracuja · Orange", "desc": "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." },
+        "en": { "category": "Frucht & Grün", "tag": "Vitamin C", "flavor": "Mango · Passionfruit · Orange", "desc": "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice." },
+        "nl": { "category": "Frucht & Grün", "tag": "Vitamine C", "flavor": "Mango · Passievrucht · Sinaasappel", "desc": "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap." }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Choco Peanut Power",
+      "category": "Protein-Smoothies",
+      "amountCents": 680,
+      "bg": "from-amber-100 to-stone-200",
+      "colors": ["#b45309", "#78350f", "#f59e0b"],
+      "i18n": {
+        "de": { "category": "Protein-Smoothies", "tag": "35 g Protein", "flavor": "Kakao · Erdnuss · Mandel", "desc": "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." },
+        "en": { "category": "Protein-Smoothies", "tag": "35 g protein", "flavor": "Cocoa · Peanut · Almond", "desc": "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack." },
+        "nl": { "category": "Protein-Smoothies", "tag": "35 g eiwit", "flavor": "Cacao · Pinda · Amandel", "desc": "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack." }
+      }
+    },
+    {
+      "id": 5,
+      "name": "Green Kale Detox",
+      "category": "Frucht & Grün",
+      "amountCents": 570,
+      "bg": "from-lime-100 to-emerald-100",
+      "colors": ["#a3e635", "#16a34a", "#ecfccb"],
+      "i18n": {
+        "de": { "category": "Frucht & Grün", "tag": "Ballaststoffe", "flavor": "Grünkohl · Apfel · Zitrone", "desc": "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." },
+        "en": { "category": "Frucht & Grün", "tag": "Fiber", "flavor": "Kale · Apple · Lemon", "desc": "Light and crisp with green apple, baby spinach, kale, and a splash of lemon." },
+        "nl": { "category": "Frucht & Grün", "tag": "Vezels", "flavor": "Boerenkool · Appel · Citroen", "desc": "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen." }
+      }
+    },
+    {
+      "id": 6,
+      "name": "Açaí Granola Bowl",
+      "category": "Bowls & Extras",
+      "amountCents": 750,
+      "bg": "from-purple-100 to-fuchsia-100",
+      "colors": ["#c084fc", "#7e22ce", "#f472b6"],
+      "i18n": {
+        "de": { "category": "Bowls & Extras", "tag": "Löffel-Bowl", "flavor": "Açaí · Knusper-Granola · Chia", "desc": "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." },
+        "en": { "category": "Bowls & Extras", "tag": "Spoon bowl", "flavor": "Açaí · Crunchy granola · Chia", "desc": "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries." },
+        "nl": { "category": "Bowls & Extras", "tag": "Lepelbowl", "flavor": "Açaí · Krokante granola · Chia", "desc": "Dikke açaíbowl met krokante granola, chiazaad en verse bessen." }
+      }
+    }
+  ]
+}
