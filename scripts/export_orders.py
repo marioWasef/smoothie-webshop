@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import urllib.error
 import urllib.request
 from openpyxl import Workbook
 
@@ -10,12 +11,7 @@ token = os.environ["CF_API_TOKEN"]
 
 url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/d1/database/{db_id}/query"
 payload = json.dumps({
-    "sql": """
-        SELECT id, stripe_session_id, customer_name, customer_email,
-               address, city_zip, items_text, total_cents, status, created_at
-        FROM orders
-        ORDER BY id DESC
-    """
+    "sql": "SELECT * FROM webhook_test_orders ORDER BY rowid DESC"
 }).encode("utf-8")
 
 req = urllib.request.Request(
@@ -28,8 +24,12 @@ req = urllib.request.Request(
     method="POST",
 )
 
-with urllib.request.urlopen(req, timeout=30) as resp:
-    data = json.loads(resp.read().decode("utf-8"))
+try:
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+except urllib.error.HTTPError as e:
+    body = e.read().decode("utf-8", errors="replace")
+    raise RuntimeError(f"Cloudflare API HTTP {e.code}: {body}") from e
 
 if not data.get("success"):
     raise RuntimeError(f"D1 query failed: {data}")
@@ -40,26 +40,14 @@ wb = Workbook()
 ws = wb.active
 ws.title = "orders"
 
-headers = [
-    "id", "stripe_session_id", "customer_name", "customer_email",
-    "address", "city_zip", "items_text", "total_eur", "status", "created_at"
-]
-ws.append(headers)
-
-for r in rows:
-    total_eur = round((r.get("total_cents") or 0) / 100, 2)
-    ws.append([
-        r.get("id"),
-        r.get("stripe_session_id"),
-        r.get("customer_name"),
-        r.get("customer_email"),
-        r.get("address"),
-        r.get("city_zip"),
-        r.get("items_text"),
-        total_eur,
-        r.get("status"),
-        r.get("created_at"),
-    ])
+if rows:
+    headers = list(rows[0].keys())
+    ws.append(headers)
+    for r in rows:
+        ws.append([r.get(h) for h in headers])
+else:
+    ws.append(["info"])
+    ws.append(["No rows in webhook_test_orders"])
 
 os.makedirs("exports", exist_ok=True)
 date_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
