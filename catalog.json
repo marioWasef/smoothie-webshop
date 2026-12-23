@@ -1,7 +1,7 @@
 {
   "currency": "eur",
   "freeDeliveryThresholdCents": 1800,
-  "deliveryFeeCents": 290,
+  "deliveryFeeCents": 390,
   "items": [
     {
       "id": 1,
