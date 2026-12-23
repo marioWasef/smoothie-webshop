@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smoothie Bar – mein-shop-projekt</title>
+  <title>Smoothie Bar – mein-shop-projekt (Test / Demo)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2384cc16'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M38 14l-5 14H21l3.5 19a4 4 0 004 3h7a4 4 0 004-3L43 28H33' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,8 +20,58 @@
       }
     };
   </script>
+  <style>
+    .demo-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6rem;
+      align-content: center;
+      transform: rotate(-24deg) scale(1.25);
+      opacity: 0.09;
+    }
+    .demo-watermark span {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #dc2626;
+      text-align: center;
+      user-select: none;
+      white-space: nowrap;
+    }
+  </style>
 </head>
-<body class="bg-emerald-50/40 text-stone-900 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+<body class="bg-emerald-50/40 text-stone-900 font-sans antialiased selection:bg-emerald-600 selection:text-white relative">
+
+  <!-- ===================== GROSSES ROTES TEST-BANNER GANZ OBEN ===================== -->
+  <div class="w-full bg-red-600 text-white border-b-4 border-red-800 shadow-md z-50 relative">
+    <div class="max-w-6xl mx-auto px-4 py-3 text-center">
+      <p class="text-lg sm:text-2xl font-black uppercase tracking-wider leading-tight">
+        BEISPIELSEITE / TEST- &amp; SANDBOX-UMGEBUNG – KEINE ECHTEN BESTELLUNGEN
+      </p>
+      <p class="text-xs sm:text-sm text-red-100 font-medium mt-0.5">
+        Demo-Projekt für Portfolio &amp; Tests (Stripe Sandbox · keine realen Zahlungen).
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== ROTES HINTERGRUND-WASSERZEICHEN ===================== -->
+  <div class="demo-watermark" aria-hidden="true">
+    <span>BEISPIELSEITE</span>
+    <span>TEST-SEITE</span>
+    <span>DEMO</span>
+    <span>DEMO</span>
+    <span>BEISPIELSEITE</span>
+    <span>TEST-SEITE</span>
+    <span>TEST-SEITE</span>
+    <span>DEMO</span>
+    <span>BEISPIELSEITE</span>
+  </div>
 
   <!-- ===================== HEADER ===================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/80">
@@ -28,13 +79,13 @@
       <div class="flex items-center justify-between gap-3 py-3.5">
         <a href="#" id="logo-reset" class="flex items-center gap-2.5 shrink-0 group">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-400 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3l-3 7H7l2.5 9.5a2 2 0 001.9 1.5h1.2a2 2 0 001.9-1.5L17 10h-4" />
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="Smoothie Logo">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5L12 10H7l1.8 8.2a2 2 0 002 1.8h2.4a2 2 0 002-1.8L17 10h-4.5" />
             </svg>
           </div>
           <div class="leading-tight">
             <span class="block font-extrabold text-stone-900 tracking-tight text-base">Smoothie Bar</span>
-            <span class="block text-[11px] text-stone-500 font-medium">mein-shop-projekt</span>
+            <span class="block text-[11px] text-red-600 font-bold">mein-shop-projekt · DEMO</span>
           </div>
         </a>
 
@@ -83,7 +134,7 @@
   </header>
 
   <!-- ===================== MAIN ===================== -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 relative z-20">
     <section class="pt-6 sm:pt-9 pb-4">
       <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 text-white px-6 py-9 sm:px-10 sm:py-12 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-6">
         <div class="max-w-xl">
@@ -127,11 +178,11 @@
   </main>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="border-t border-stone-200 bg-white mt-10">
+  <footer class="border-t border-stone-200 bg-white mt-10 relative z-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
       <div class="flex items-center gap-2">
         <span class="font-bold text-stone-900">Smoothie Bar</span>
-        <span>&middot; mein-shop-projekt</span>
+        <span>&middot; mein-shop-projekt (Testseite)</span>
       </div>
       <div class="flex items-center gap-5">
         <button type="button" data-info="impressum" class="info-btn hover:text-stone-900 transition">Impressum</button>
@@ -188,6 +239,7 @@
           <p id="customer-heading" class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Kundendaten (Pflicht)</p>
           <input id="cust-name" type="text" required placeholder="Vollständiger Name" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
           <input id="cust-email" type="email" required placeholder="E-Mail-Adresse" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
+          <input id="cust-company" type="text" placeholder="Firma / Unternehmen (optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
           <input id="cust-address" type="text" required placeholder="Straße &amp; Hausnummer" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
           <input id="cust-city" type="text" required placeholder="PLZ &amp; Ort (z. B. 1315 Almere)" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
         </div>
@@ -228,7 +280,6 @@
   </div>
 
   <script>
-    // Cloudflare-Worker-Endpunkt für Stripe Checkout Sessions:
     const WORKER_CHECKOUT_URL = "https://smoothie-stripe-worker.mariow95-mw.workers.dev/create-checkout";
 
     const LANG_KEY = "smoothie_lang";
@@ -258,18 +309,19 @@
         cartTitle: "Dein Warenkorb",
         cartEmpty: "Noch keine Smoothies im Warenkorb.",
         customerHeading: "Kundendaten (Pflicht)",
+        companyPlaceholder: "Firma / Unternehmen (optional)",
         historyHeading: "Gespeicherte Bestellungen (Browser-DB)",
         clearHistory: "Löschen",
         subtotalLabel: "Zwischensumme",
         deliveryLabel: "Lieferung",
         free: "Kostenlos",
         checkoutBtn: "Weiter zu Stripe Checkout",
-        checkoutSuccess: "Zahlung bestätigt! Deine Bestellung wird im Google Sheet erfasst.",
+        checkoutSuccess: "Zahlung bestätigt! Deine Bestellung wird im Test-Log erfasst.",
         checkoutCancel: "Zahlung abgebrochen – dein Warenkorb ist noch bereit.",
         checkoutError: "Checkout fehlgeschlagen. Bitte Worker-URL prüfen.",
         footer: ["Impressum", "Kontakt", "Online-Hosting"],
         info: {
-          impressum: { title: "Impressum", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demo-Shop für Tests.</p>" },
+          impressum: { title: "Impressum", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Beispiel- &amp; Testshop ohne echten Verkauf.</p>" },
           kontakt: { title: "Kontakt", html: "<p>E-Mail: hallo@smoothie-bar-demo.de</p>" },
           hinweis: { title: "Online stellen", html: "<p>Lade diese <code>index.html</code> auf GitHub Pages hoch und verbinde deinen Cloudflare Worker.</p>" }
         },
@@ -304,18 +356,19 @@
         cartTitle: "Your cart",
         cartEmpty: "No smoothies in your cart yet.",
         customerHeading: "Customer details (required)",
+        companyPlaceholder: "Company (optional)",
         historyHeading: "Saved orders (browser DB)",
         clearHistory: "Clear",
         subtotalLabel: "Subtotal",
         deliveryLabel: "Delivery",
         free: "Free",
         checkoutBtn: "Continue to Stripe Checkout",
-        checkoutSuccess: "Payment confirmed! Your order is being logged in Google Sheets.",
+        checkoutSuccess: "Payment confirmed! Your test order is recorded.",
         checkoutCancel: "Payment cancelled – your cart is still ready.",
         checkoutError: "Checkout failed. Please check the Worker URL.",
         footer: ["Imprint", "Contact", "Hosting"],
         info: {
-          impressum: { title: "Imprint", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demo shop for testing.</p>" },
+          impressum: { title: "Imprint", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Sample &amp; demo shop for testing only.</p>" },
           kontakt: { title: "Contact", html: "<p>Email: hallo@smoothie-bar-demo.de</p>" },
           hinweis: { title: "Publish online", html: "<p>Upload this <code>index.html</code> to GitHub Pages and connect your Cloudflare Worker.</p>" }
         },
@@ -350,18 +403,19 @@
         cartTitle: "Jouw winkelwagen",
         cartEmpty: "Nog geen smoothies in je winkelwagen.",
         customerHeading: "Klantgegevens (verplicht)",
+        companyPlaceholder: "Bedrijf / organisatie (optioneel)",
         historyHeading: "Opgeslagen bestellingen (browser-DB)",
         clearHistory: "Wissen",
         subtotalLabel: "Subtotaal",
         deliveryLabel: "Bezorging",
         free: "Gratis",
         checkoutBtn: "Verder naar Stripe Checkout",
-        checkoutSuccess: "Betaling bevestigd! Je bestelling wordt in Google Sheets verwerkt.",
+        checkoutSuccess: "Betaling bevestigd! Je testbestelling is verwerkt.",
         checkoutCancel: "Betaling geannuleerd – je winkelwagen staat nog klaar.",
         checkoutError: "Checkout mislukt. Controleer de Worker-URL.",
         footer: ["Colofon", "Contact", "Hosting"],
         info: {
-          impressum: { title: "Colofon", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demoshop voor tests.</p>" },
+          impressum: { title: "Colofon", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Voorbeeld- en testshop voor demonstratie.</p>" },
           kontakt: { title: "Contact", html: "<p>E-mail: hallo@smoothie-bar-demo.de</p>" },
           hinweis: { title: "Online zetten", html: "<p>Upload deze <code>index.html</code> naar GitHub Pages en koppel je Cloudflare Worker.</p>" }
         },
@@ -417,8 +471,8 @@
 
     let activeCategory = "Alle", searchQuery = "", cart = [], selectedId = null, toastTimeout = null;
     let freeDeliveryThreshold = 18;
-	let deliveryFee = 2.90;
-	const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
+    let deliveryFee = 2.90;
+    const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
     const formatEUR = (n) => n.toLocaleString(localeMap[currentLang] || "de-DE", { style: "currency", currency: "EUR" });
 
     const grid = document.getElementById("product-grid");
@@ -449,6 +503,7 @@
         if (profile) {
           document.getElementById("cust-name").value = profile.name || "";
           document.getElementById("cust-email").value = profile.email || "";
+          document.getElementById("cust-company").value = profile.company || "";
           document.getElementById("cust-address").value = profile.address || "";
           document.getElementById("cust-city").value = profile.cityZip || "";
         }
@@ -460,6 +515,7 @@
       localStorage.setItem(PROFILE_KEY, JSON.stringify({
         name: order.name,
         email: order.email,
+        company: order.company || "",
         address: order.address,
         cityZip: order.cityZip
       }));
@@ -507,6 +563,7 @@
       document.getElementById("modal-add-btn").textContent = tr.addModal;
       document.getElementById("cart-title").textContent = tr.cartTitle;
       document.getElementById("customer-heading").textContent = tr.customerHeading;
+      document.getElementById("cust-company").placeholder = tr.companyPlaceholder;
       document.getElementById("history-heading").textContent = tr.historyHeading;
       document.getElementById("clear-history-btn").textContent = tr.clearHistory;
       document.getElementById("subtotal-label").textContent = tr.subtotalLabel;
@@ -613,7 +670,7 @@
         `;
       }).join("");
       subtotalEl.textContent = formatEUR(subtotal);
-	  deliveryEl.textContent = subtotal >= freeDeliveryThreshold ? tr.free : formatEUR(deliveryFee);
+      deliveryEl.textContent = subtotal >= freeDeliveryThreshold ? tr.free : formatEUR(deliveryFee);
       checkoutBtn.disabled = false;
     }
 
@@ -662,7 +719,7 @@
         return acc + (s ? s.price * i.qty : 0);
       }, 0);
       const delivery = subtotal >= freeDeliveryThreshold ? 0 : deliveryFee;
-	  const total = subtotal + delivery;
+      const total = subtotal + delivery;
       const itemsText = cart.map((i) => {
         const s = smoothies.find((p) => p.id === i.id);
         return `${i.qty}x ${s.name}`;
@@ -671,6 +728,7 @@
       const customer = {
         name: document.getElementById("cust-name").value.trim(),
         email: document.getElementById("cust-email").value.trim(),
+        company: document.getElementById("cust-company").value.trim(),
         address: document.getElementById("cust-address").value.trim(),
         cityZip: document.getElementById("cust-city").value.trim()
       };
@@ -726,7 +784,6 @@
     document.getElementById("close-info-btn").addEventListener("click", () => { infoModal.classList.add("hidden"); infoModal.classList.remove("flex"); });
     document.getElementById("info-backdrop").addEventListener("click", () => { infoModal.classList.add("hidden"); infoModal.classList.remove("flex"); });
 
-    // Rückkehr von Stripe Checkout anzeigen
     const params = new URLSearchParams(window.location.search);
     if (params.get("checkout") === "success") {
       cart = [];
@@ -739,46 +796,46 @@
       msgBox.classList.remove("hidden");
     }
 
-async function syncCatalogFromJson() {
-  try {
-    const res = await fetch("./catalog.json", { cache: "no-store" });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!Array.isArray(data.items) || !data.items.length) return;
+    async function syncCatalogFromJson() {
+      try {
+        const res = await fetch("./catalog.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.items) || !data.items.length) return;
 
-    for (const item of data.items) {
-      const existing = smoothies.find((s) => s.id === item.id);
-      if (existing) {
-        existing.name = item.name;
-        existing.price = item.amountCents / 100;
-        existing.category = item.category || existing.category;
-        if (item.bg) existing.bg = item.bg;
-        if (Array.isArray(item.colors)) existing.colors = item.colors;
-      }
-      if (item.i18n) {
-        for (const lang of ["de", "en", "nl"]) {
-          if (item.i18n[lang] && I18N[lang]?.items) {
-            I18N[lang].items[item.id] = item.i18n[lang];
+        for (const item of data.items) {
+          const existing = smoothies.find((s) => s.id === item.id);
+          if (existing) {
+            existing.name = item.name;
+            existing.price = item.amountCents / 100;
+            existing.category = item.category || existing.category;
+            if (item.bg) existing.bg = item.bg;
+            if (Array.isArray(item.colors)) existing.colors = item.colors;
+          }
+          if (item.i18n) {
+            for (const lang of ["de", "en", "nl"]) {
+              if (item.i18n[lang] && I18N[lang]?.items) {
+                I18N[lang].items[item.id] = item.i18n[lang];
+              }
+            }
           }
         }
-      }
+
+        if (typeof freeDeliveryThreshold !== "undefined" && typeof data.freeDeliveryThresholdCents === "number") {
+          freeDeliveryThreshold = data.freeDeliveryThresholdCents / 100;
+        }
+        if (typeof deliveryFee !== "undefined" && typeof data.deliveryFeeCents === "number") {
+          deliveryFee = data.deliveryFeeCents / 100;
+        }
+
+        if (typeof renderProducts === "function") renderProducts();
+        if (typeof renderCart === "function") renderCart();
+      } catch (_) {}
     }
 
-    if (typeof freeDeliveryThreshold !== "undefined" && typeof data.freeDeliveryThresholdCents === "number") {
-      freeDeliveryThreshold = data.freeDeliveryThresholdCents / 100;
-    }
-    if (typeof deliveryFee !== "undefined" && typeof data.deliveryFeeCents === "number") {
-      deliveryFee = data.deliveryFeeCents / 100;
-    }
-
-    if (typeof renderProducts === "function") renderProducts();
-    if (typeof renderCart === "function") renderCart();
-  } catch (_) {}
-}
-
-loadUserDatabase();
-applyLanguage();
-syncCatalogFromJson();
+    loadUserDatabase();
+    applyLanguage();
+    syncCatalogFromJson();
   </script>
 </body>
 </html>

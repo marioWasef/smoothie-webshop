@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smoothie Bar – mein-shop-projekt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-emerald-50/40 text-stone-900 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 py-3.5">
+        <a href="#" id="logo-reset" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-lime-400 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3l-3 7H7l2.5 9.5a2 2 0 001.9 1.5h1.2a2 2 0 001.9-1.5L17 10h-4" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-stone-900 tracking-tight text-base">Smoothie Bar</span>
+            <span class="block text-[11px] text-stone-500 font-medium">mein-shop-projekt</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex flex-1 max-w-sm mx-4">
+          <div class="relative w-full">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="search-desktop" type="search" placeholder="Smoothies, Protein, Matcha..." class="w-full pl-10 pr-4 py-2 rounded-full bg-stone-100 border border-transparent focus:border-emerald-400 focus:bg-white focus:outline-none text-sm transition" aria-label="Smoothies suchen" />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="lang-select" aria-label="Sprache" class="px-3 py-2 rounded-full bg-stone-100 border border-stone-200 text-xs sm:text-sm font-semibold text-stone-800 focus:border-emerald-500 focus:outline-none transition">
+            <option value="de">DE</option>
+            <option value="en">EN</option>
+            <option value="nl">NL</option>
+          </select>
+
+          <button id="open-cart-btn" type="button" class="flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 active:scale-[0.98] transition shadow-sm" aria-label="Warenkorb öffnen">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-label" class="hidden sm:inline">Warenkorb</span>
+            <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-white text-emerald-700 text-xs font-extrabold flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="md:hidden pb-2.5">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input id="search-mobile" type="search" placeholder="Smoothies, Protein, Matcha..." class="w-full pl-10 pr-4 py-2 rounded-full bg-stone-100 border border-transparent focus:border-emerald-400 focus:bg-white focus:outline-none text-sm transition" aria-label="Smoothies suchen" />
+        </div>
+      </div>
+
+      <nav aria-label="Kategorien" class="flex items-center gap-2 overflow-x-auto pb-3 pt-0.5">
+        <button type="button" data-category="Alle" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white transition">Alle</button>
+        <button type="button" data-category="Protein-Smoothies" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Protein-Smoothies</button>
+        <button type="button" data-category="Frucht & Grün" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Frucht &amp; Grün</button>
+        <button type="button" data-category="Bowls & Extras" class="cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Bowls &amp; Extras</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6">
+    <section class="pt-6 sm:pt-9 pb-4">
+      <div class="rounded-3xl bg-gradient-to-r from-emerald-600 via-teal-500 to-lime-500 text-white px-6 py-9 sm:px-10 sm:py-12 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="max-w-xl">
+          <span id="hero-badge" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide mb-3">
+            Frisch gemixt &middot; Protein &amp; Vitamine
+          </span>
+          <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Deine bunte Smoothie Bar für jeden Tag.
+          </h1>
+          <p id="hero-sub" class="mt-2.5 text-emerald-50 text-sm sm:text-base leading-relaxed">
+            Cremige Protein-Shakes, fruchtige Vitamin-Kicks, Matcha-Minze und Bowls – einfach auswählen und bestellen.
+          </p>
+        </div>
+        <a id="hero-cta" href="#sortiment" class="self-start md:self-center shrink-0 px-6 py-3 rounded-full bg-white text-emerald-800 font-bold text-sm hover:bg-emerald-50 active:scale-[0.98] transition shadow">
+          Zum Sortiment
+        </a>
+      </div>
+    </section>
+
+    <section id="sortiment" class="py-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 id="menu-heading" class="text-xl sm:text-2xl font-bold text-stone-900">Frisch auf der Karte</h2>
+          <p id="result-count" class="text-sm text-stone-500">6 Sorten verfügbar</p>
+        </div>
+        <button id="reset-filters-btn" type="button" class="hidden text-sm font-semibold text-emerald-700 hover:underline">
+          Filter zurücksetzen
+        </button>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div id="empty-state" class="hidden text-center py-14 bg-white rounded-3xl border border-stone-200 mt-4">
+        <p id="empty-title" class="text-base font-bold text-stone-800">Kein Smoothie gefunden</p>
+        <p id="empty-sub" class="text-sm text-stone-500 mt-1">Teste einen anderen Begriff oder zeige alle Sorten.</p>
+        <button id="empty-reset-btn" type="button" class="mt-4 px-5 py-2 rounded-full bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">
+          Alle anzeigen
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-stone-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-stone-900">Smoothie Bar</span>
+        <span>&middot; mein-shop-projekt</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button type="button" data-info="impressum" class="info-btn hover:text-stone-900 transition">Impressum</button>
+        <button type="button" data-info="kontakt" class="info-btn hover:text-stone-900 transition">Kontakt</button>
+        <button type="button" data-info="hinweis" class="info-btn hover:text-stone-900 transition">Online-Hosting</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== QUICK-VIEW MODAL ===================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="modal-backdrop" class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-2">
+      <button id="close-modal-btn" type="button" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/90 text-stone-700 hover:bg-stone-900 hover:text-white flex items-center justify-center shadow transition" aria-label="Schließen">&times;</button>
+      <div id="modal-art" class="p-6 flex items-center justify-center"></div>
+      <div class="p-6 flex flex-col justify-between">
+        <div>
+          <span id="modal-cat" class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold"></span>
+          <h3 id="modal-title" class="mt-2 text-xl font-extrabold text-stone-900"></h3>
+          <p id="modal-meta" class="mt-1 text-xs font-medium text-stone-500"></p>
+          <p id="modal-price" class="mt-2 text-xl font-extrabold text-emerald-700"></p>
+          <p id="modal-desc" class="mt-3 text-sm text-stone-600 leading-relaxed"></p>
+        </div>
+        <button id="modal-add-btn" type="button" class="mt-5 w-full py-2.5 rounded-full bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
+          In den Warenkorb
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== INFO-MODAL ===================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div id="info-backdrop" class="absolute inset-0 bg-stone-900/50 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl">
+      <button id="close-info-btn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center" aria-label="Schließen">&times;</button>
+      <h3 id="info-title" class="text-lg font-bold text-stone-900"></h3>
+      <div id="info-body" class="mt-2 text-sm text-stone-600 space-y-2 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ===================== WARENKORB-DRAWER ===================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Warenkorb">
+    <div id="cart-backdrop" class="absolute inset-0 bg-stone-900/45 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-stone-200">
+        <h2 id="cart-title" class="text-lg font-extrabold text-stone-900">Dein Warenkorb</h2>
+        <button id="close-cart-btn" type="button" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 hover:bg-stone-200 flex items-center justify-center" aria-label="Schließen">&times;</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+
+      <form id="checkout-form" class="border-t border-stone-200 px-5 py-4 bg-stone-50 space-y-2.5 overflow-y-auto max-h-[65vh]">
+        <div class="space-y-2 pt-1">
+          <p id="customer-heading" class="text-xs font-extrabold uppercase tracking-wider text-stone-700">Kundendaten (Pflicht)</p>
+          <input id="cust-name" type="text" required placeholder="Vollständiger Name" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
+          <input id="cust-email" type="email" required placeholder="E-Mail-Adresse" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
+          <input id="cust-address" type="text" required placeholder="Straße &amp; Hausnummer" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
+          <input id="cust-city" type="text" required placeholder="PLZ &amp; Ort (z. B. 1315 Almere)" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:border-emerald-500 focus:outline-none" />
+        </div>
+
+        <div class="flex justify-between text-sm text-stone-600 pt-1">
+          <span id="subtotal-label">Zwischensumme</span>
+          <span id="cart-subtotal" class="font-bold text-stone-900">0,00 €</span>
+        </div>
+        <div class="flex justify-between text-sm text-stone-600">
+          <span id="delivery-label">Lieferung</span>
+          <span id="cart-delivery" class="font-semibold text-emerald-700">Kostenlos</span>
+        </div>
+
+        <button id="checkout-btn" type="submit" disabled class="w-full mt-2 py-3 rounded-full bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Weiter zu Stripe Checkout
+        </button>
+
+        <div id="checkout-msg" class="hidden text-center text-xs bg-emerald-100 rounded-xl px-3 py-3 space-y-1">
+          <p id="checkout-msg-text" class="font-semibold text-emerald-900"></p>
+        </div>
+
+        <div class="pt-3 border-t border-stone-200 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="history-heading" class="text-[11px] font-bold text-stone-700">Gespeicherte Bestellungen (Browser-DB)</span>
+            <button id="clear-history-btn" type="button" class="text-[11px] text-stone-500 hover:text-red-600 underline">Löschen</button>
+          </div>
+          <div id="order-history" class="space-y-1 max-h-28 overflow-y-auto text-[11px] text-stone-600"></div>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold shadow-lg">
+      <span id="toast-text">Hinzugefügt</span>
+    </div>
+  </div>
+
+  <script>
+    // Cloudflare-Worker-Endpunkt für Stripe Checkout Sessions:
+    const WORKER_CHECKOUT_URL = "https://smoothie-stripe-worker.mariow95-mw.workers.dev/create-checkout";
+
+    const LANG_KEY = "smoothie_lang";
+    const PROFILE_KEY = "smoothie_user_profile_v1";
+    const ORDERS_KEY = "smoothie_user_orders_v1";
+
+    const I18N = {
+      de: {
+        searchPlaceholder: "Smoothies, Protein, Matcha...",
+        cartLabel: "Warenkorb",
+        categories: { "Alle": "Alle", "Protein-Smoothies": "Protein-Smoothies", "Frucht & Grün": "Frucht & Grün", "Bowls & Extras": "Bowls & Extras" },
+        heroBadge: "Frisch gemixt · Protein & Vitamine",
+        heroTitle: "Deine bunte Smoothie Bar für jeden Tag.",
+        heroSub: "Cremige Protein-Shakes, fruchtige Vitamin-Kicks, Matcha-Minze und Bowls – einfach auswählen und bestellen.",
+        heroCta: "Zum Sortiment",
+        menuHeading: "Frisch auf der Karte",
+        countOne: "Sorte verfügbar",
+        countMany: "Sorten verfügbar",
+        resetFilters: "Filter zurücksetzen",
+        emptyTitle: "Kein Smoothie gefunden",
+        emptySub: "Teste einen anderen Begriff oder zeige alle Sorten.",
+        emptyReset: "Alle anzeigen",
+        addCard: "+ Warenkorb",
+        addModal: "In den Warenkorb",
+        toastAdded: "Zum Warenkorb hinzugefügt",
+        toastRedirect: "Weiterleitung zu Stripe...",
+        cartTitle: "Dein Warenkorb",
+        cartEmpty: "Noch keine Smoothies im Warenkorb.",
+        customerHeading: "Kundendaten (Pflicht)",
+        historyHeading: "Gespeicherte Bestellungen (Browser-DB)",
+        clearHistory: "Löschen",
+        subtotalLabel: "Zwischensumme",
+        deliveryLabel: "Lieferung",
+        free: "Kostenlos",
+        checkoutBtn: "Weiter zu Stripe Checkout",
+        checkoutSuccess: "Zahlung bestätigt! Deine Bestellung wird im Google Sheet erfasst.",
+        checkoutCancel: "Zahlung abgebrochen – dein Warenkorb ist noch bereit.",
+        checkoutError: "Checkout fehlgeschlagen. Bitte Worker-URL prüfen.",
+        footer: ["Impressum", "Kontakt", "Online-Hosting"],
+        info: {
+          impressum: { title: "Impressum", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demo-Shop für Tests.</p>" },
+          kontakt: { title: "Kontakt", html: "<p>E-Mail: hallo@smoothie-bar-demo.de</p>" },
+          hinweis: { title: "Online stellen", html: "<p>Lade diese <code>index.html</code> auf GitHub Pages hoch und verbinde deinen Cloudflare Worker.</p>" }
+        },
+        items: {
+          1: { category: "Protein-Smoothies", tag: "32 g Protein", flavor: "Himbeere · Banane · Hafer", desc: "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." },
+          2: { category: "Frucht & Grün", tag: "Grüner Kick", flavor: "Matcha · Minze · Kokos", desc: "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." },
+          3: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Maracuja · Orange", desc: "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." },
+          4: { category: "Protein-Smoothies", tag: "35 g Protein", flavor: "Kakao · Erdnuss · Mandel", desc: "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." },
+          5: { category: "Frucht & Grün", tag: "Ballaststoffe", flavor: "Grünkohl · Apfel · Zitrone", desc: "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." },
+          6: { category: "Bowls & Extras", tag: "Löffel-Bowl", flavor: "Açaí · Knusper-Granola · Chia", desc: "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." }
+        }
+      },
+      en: {
+        searchPlaceholder: "Smoothies, protein, matcha...",
+        cartLabel: "Cart",
+        categories: { "Alle": "All", "Protein-Smoothies": "Protein smoothies", "Frucht & Grün": "Fruit & greens", "Bowls & Extras": "Bowls & extras" },
+        heroBadge: "Freshly blended · Protein & vitamins",
+        heroTitle: "Your colorful smoothie bar for every day.",
+        heroSub: "Creamy protein shakes, fruity vitamin boosts, matcha mint, and bowls – pick and order.",
+        heroCta: "View menu",
+        menuHeading: "Fresh on the menu",
+        countOne: "option available",
+        countMany: "options available",
+        resetFilters: "Reset filters",
+        emptyTitle: "No smoothie found",
+        emptySub: "Try another term or show all options.",
+        emptyReset: "Show all",
+        addCard: "+ Cart",
+        addModal: "Add to cart",
+        toastAdded: "Added to cart",
+        toastRedirect: "Redirecting to Stripe...",
+        cartTitle: "Your cart",
+        cartEmpty: "No smoothies in your cart yet.",
+        customerHeading: "Customer details (required)",
+        historyHeading: "Saved orders (browser DB)",
+        clearHistory: "Clear",
+        subtotalLabel: "Subtotal",
+        deliveryLabel: "Delivery",
+        free: "Free",
+        checkoutBtn: "Continue to Stripe Checkout",
+        checkoutSuccess: "Payment confirmed! Your order is being logged in Google Sheets.",
+        checkoutCancel: "Payment cancelled – your cart is still ready.",
+        checkoutError: "Checkout failed. Please check the Worker URL.",
+        footer: ["Imprint", "Contact", "Hosting"],
+        info: {
+          impressum: { title: "Imprint", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demo shop for testing.</p>" },
+          kontakt: { title: "Contact", html: "<p>Email: hallo@smoothie-bar-demo.de</p>" },
+          hinweis: { title: "Publish online", html: "<p>Upload this <code>index.html</code> to GitHub Pages and connect your Cloudflare Worker.</p>" }
+        },
+        items: {
+          1: { category: "Protein-Smoothies", tag: "32 g protein", flavor: "Raspberry · Banana · Oats", desc: "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein." },
+          2: { category: "Frucht & Grün", tag: "Green kick", flavor: "Matcha · Mint · Coconut", desc: "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine." },
+          3: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Passionfruit · Orange", desc: "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice." },
+          4: { category: "Protein-Smoothies", tag: "35 g protein", flavor: "Cocoa · Peanut · Almond", desc: "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack." },
+          5: { category: "Frucht & Grün", tag: "Fiber", flavor: "Kale · Apple · Lemon", desc: "Light and crisp with green apple, baby spinach, kale, and a splash of lemon." },
+          6: { category: "Bowls & Extras", tag: "Spoon bowl", flavor: "Açaí · Crunchy granola · Chia", desc: "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries." }
+        }
+      },
+      nl: {
+        searchPlaceholder: "Smoothies, eiwit, matcha...",
+        cartLabel: "Winkelwagen",
+        categories: { "Alle": "Alles", "Protein-Smoothies": "Eiwitsmoothies", "Frucht & Grün": "Fruit & groen", "Bowls & Extras": "Bowls & extra's" },
+        heroBadge: "Vers gemixt · Eiwit & vitamines",
+        heroTitle: "Jouw kleurrijke smoothiebar voor elke dag.",
+        heroSub: "Romige eiwitshakes, fruitige vitamineboosts, matcha-munt en bowls – kies en bestel.",
+        heroCta: "Naar het assortiment",
+        menuHeading: "Vers op de kaart",
+        countOne: "soort beschikbaar",
+        countMany: "soorten beschikbaar",
+        resetFilters: "Filters resetten",
+        emptyTitle: "Geen smoothie gevonden",
+        emptySub: "Probeer een ander woord of toon alle soorten.",
+        emptyReset: "Alles tonen",
+        addCard: "+ Winkelwagen",
+        addModal: "In winkelwagen",
+        toastAdded: "Toegevoegd aan winkelwagen",
+        toastRedirect: "Doorsturen naar Stripe...",
+        cartTitle: "Jouw winkelwagen",
+        cartEmpty: "Nog geen smoothies in je winkelwagen.",
+        customerHeading: "Klantgegevens (verplicht)",
+        historyHeading: "Opgeslagen bestellingen (browser-DB)",
+        clearHistory: "Wissen",
+        subtotalLabel: "Subtotaal",
+        deliveryLabel: "Bezorging",
+        free: "Gratis",
+        checkoutBtn: "Verder naar Stripe Checkout",
+        checkoutSuccess: "Betaling bevestigd! Je bestelling wordt in Google Sheets verwerkt.",
+        checkoutCancel: "Betaling geannuleerd – je winkelwagen staat nog klaar.",
+        checkoutError: "Checkout mislukt. Controleer de Worker-URL.",
+        footer: ["Colofon", "Contact", "Hosting"],
+        info: {
+          impressum: { title: "Colofon", html: "<p><strong>Smoothie Bar</strong> (mein-shop-projekt)</p><p>Demoshop voor tests.</p>" },
+          kontakt: { title: "Contact", html: "<p>E-mail: hallo@smoothie-bar-demo.de</p>" },
+          hinweis: { title: "Online zetten", html: "<p>Upload deze <code>index.html</code> naar GitHub Pages en koppel je Cloudflare Worker.</p>" }
+        },
+        items: {
+          1: { category: "Protein-Smoothies", tag: "32 g eiwit", flavor: "Framboos · Banaan · Haver", desc: "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten." },
+          2: { category: "Frucht & Grün", tag: "Groene kick", flavor: "Matcha · Munt · Kokos", desc: "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne." },
+          3: { category: "Frucht & Grün", tag: "Vitamine C", flavor: "Mango · Passievrucht · Sinaasappel", desc: "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap." },
+          4: { category: "Protein-Smoothies", tag: "35 g eiwit", flavor: "Cacao · Pinda · Amandel", desc: "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack." },
+          5: { category: "Frucht & Grün", tag: "Vezels", flavor: "Boerenkool · Appel · Citroen", desc: "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen." },
+          6: { category: "Bowls & Extras", tag: "Lepelbowl", flavor: "Açaí · Krokante granola · Chia", desc: "Dikke açaíbowl met krokante granola, chiazaad en verse bessen." }
+        }
+      }
+    };
+
+    const savedLang = localStorage.getItem(LANG_KEY);
+    let currentLang = savedLang && I18N[savedLang] ? savedLang : "de";
+    const t = () => I18N[currentLang];
+
+    function smoothieSvg(topColor, bottomColor, accentColor, label) {
+      const id = `g-${label.replace(/\W+/g, '')}`;
+      return `
+        <svg viewBox="0 0 220 180" class="w-full h-44" role="img" aria-label="${label}">
+          <defs>
+            <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${topColor}" />
+              <stop offset="100%" stop-color="${bottomColor}" />
+            </linearGradient>
+          </defs>
+          <path d="M126 22 L114 82" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.92" />
+          <path d="M126 22 L132 12" stroke="${accentColor}" stroke-width="8" stroke-linecap="round" />
+          <path d="M68 62 L152 62 L141 158 Q140 166 132 166 L88 166 Q80 166 79 158 Z" fill="url(#${id})" stroke="#ffffff" stroke-width="4" />
+          <ellipse cx="110" cy="63" rx="43" ry="11" fill="#ffffff" opacity="0.88" />
+          <path d="M88 82 L93 148" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.35" />
+          <circle cx="144" cy="66" r="13" fill="${accentColor}" />
+          <circle cx="144" cy="66" r="5" fill="#fffbeb" opacity="0.8" />
+        </svg>
+      `;
+    }
+
+    const smoothies = [
+      { id: 1, name: "Berry Whey Boost", category: "Protein-Smoothies", price: 6.40, tag: "32 g Protein", flavor: "Himbeere · Banane · Hafer", bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], desc: "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." },
+      { id: 2, name: "Matcha Mint Energy", category: "Frucht & Grün", price: 5.90, tag: "Grüner Kick", flavor: "Matcha · Minze · Kokos", bg: "from-emerald-100 to-teal-100", colors: ["#34d399", "#059669", "#a7f3d0"], desc: "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." },
+      { id: 3, name: "Mango Maracuja Glow", category: "Frucht & Grün", price: 5.50, tag: "Vitamin C", flavor: "Mango · Maracuja · Orange", bg: "from-amber-100 to-orange-100", colors: ["#fbbf24", "#f97316", "#fde68a"], desc: "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." },
+      { id: 4, name: "Choco Peanut Power", category: "Protein-Smoothies", price: 6.80, tag: "35 g Protein", flavor: "Kakao · Erdnuss · Mandel", bg: "from-amber-100 to-stone-200", colors: ["#b45309", "#78350f", "#f59e0b"], desc: "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." },
+      { id: 5, name: "Green Kale Detox", category: "Frucht & Grün", price: 5.70, tag: "Ballaststoffe", flavor: "Grünkohl · Apfel · Zitrone", bg: "from-lime-100 to-emerald-100", colors: ["#a3e635", "#16a34a", "#ecfccb"], desc: "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." },
+      { id: 6, name: "Açaí Granola Bowl", category: "Bowls & Extras", price: 7.50, tag: "Löffel-Bowl", flavor: "Açaí · Knusper-Granola · Chia", bg: "from-purple-100 to-fuchsia-100", colors: ["#c084fc", "#7e22ce", "#f472b6"], desc: "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." }
+    ];
+
+    function getItemText(s) {
+      const tr = t().items[s.id] || {};
+      return { category: tr.category || s.category, tag: tr.tag || s.tag, flavor: tr.flavor || s.flavor, desc: tr.desc || s.desc };
+    }
+
+    let activeCategory = "Alle", searchQuery = "", cart = [], selectedId = null, toastTimeout = null;
+    let freeDeliveryThreshold = 18;
+	let deliveryFee = 2.90;
+	const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
+    const formatEUR = (n) => n.toLocaleString(localeMap[currentLang] || "de-DE", { style: "currency", currency: "EUR" });
+
+    const grid = document.getElementById("product-grid");
+    const resultCount = document.getElementById("result-count");
+    const emptyState = document.getElementById("empty-state");
+    const resetBtn = document.getElementById("reset-filters-btn");
+    const emptyResetBtn = document.getElementById("empty-reset-btn");
+    const searchDesktop = document.getElementById("search-desktop");
+    const searchMobile = document.getElementById("search-mobile");
+    const catBtns = document.querySelectorAll(".cat-btn");
+    const langSelect = document.getElementById("lang-select");
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function loadUserDatabase() {
+      try {
+        const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+        if (profile) {
+          document.getElementById("cust-name").value = profile.name || "";
+          document.getElementById("cust-email").value = profile.email || "";
+          document.getElementById("cust-address").value = profile.address || "";
+          document.getElementById("cust-city").value = profile.cityZip || "";
+        }
+      } catch (_) {}
+      renderOrderHistory();
+    }
+
+    function saveOrderToUserDB(order) {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        name: order.name,
+        email: order.email,
+        address: order.address,
+        cityZip: order.cityZip
+      }));
+      let orders = [];
+      try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (_) {}
+      orders.unshift(order);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders.slice(0, 20)));
+      renderOrderHistory();
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById("order-history");
+      let orders = [];
+      try { orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch (_) {}
+      if (!orders.length) {
+        box.innerHTML = `<p class="text-stone-400">Noch keine Einträge.</p>`;
+        return;
+      }
+      box.innerHTML = orders.map((o) => `
+        <div class="p-2 rounded-lg bg-white border border-stone-200 flex justify-between gap-2">
+          <span class="truncate"><strong>${o.date}</strong> · ${o.items}</span>
+          <span class="font-bold text-emerald-700 shrink-0">${o.total}</span>
+        </div>
+      `).join("");
+    }
+
+    function applyLanguage() {
+      const tr = t();
+      document.documentElement.lang = currentLang;
+      langSelect.value = currentLang;
+      searchDesktop.placeholder = tr.searchPlaceholder;
+      searchMobile.placeholder = tr.searchPlaceholder;
+      document.getElementById("cart-label").textContent = tr.cartLabel;
+      catBtns.forEach((btn) => { btn.textContent = tr.categories[btn.dataset.category] || btn.dataset.category; });
+      document.getElementById("hero-badge").textContent = tr.heroBadge;
+      document.getElementById("hero-title").textContent = tr.heroTitle;
+      document.getElementById("hero-sub").textContent = tr.heroSub;
+      document.getElementById("hero-cta").textContent = tr.heroCta;
+      document.getElementById("menu-heading").textContent = tr.menuHeading;
+      resetBtn.textContent = tr.resetFilters;
+      document.getElementById("empty-title").textContent = tr.emptyTitle;
+      document.getElementById("empty-sub").textContent = tr.emptySub;
+      emptyResetBtn.textContent = tr.emptyReset;
+      document.querySelectorAll(".info-btn").forEach((btn, i) => { if (tr.footer[i]) btn.textContent = tr.footer[i]; });
+      document.getElementById("modal-add-btn").textContent = tr.addModal;
+      document.getElementById("cart-title").textContent = tr.cartTitle;
+      document.getElementById("customer-heading").textContent = tr.customerHeading;
+      document.getElementById("history-heading").textContent = tr.historyHeading;
+      document.getElementById("clear-history-btn").textContent = tr.clearHistory;
+      document.getElementById("subtotal-label").textContent = tr.subtotalLabel;
+      document.getElementById("delivery-label").textContent = tr.deliveryLabel;
+      document.getElementById("checkout-btn").textContent = tr.checkoutBtn;
+      renderProducts();
+      renderCart();
+    }
+
+    function renderProducts() {
+      const tr = t();
+      const q = searchQuery.trim().toLowerCase();
+      const list = smoothies.filter((s) => {
+        const txt = getItemText(s);
+        const catOk = activeCategory === "Alle" || s.category === activeCategory;
+        const qOk = !q || s.name.toLowerCase().includes(q) || txt.flavor.toLowerCase().includes(q) || txt.tag.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      resultCount.textContent = `${list.length} ${list.length === 1 ? tr.countOne : tr.countMany}`;
+      resetBtn.classList.toggle("hidden", activeCategory === "Alle" && !q);
+      if (!list.length) { grid.innerHTML = ""; emptyState.classList.remove("hidden"); return; }
+      emptyState.classList.add("hidden");
+      grid.innerHTML = list.map((s) => {
+        const txt = getItemText(s);
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="bg-gradient-to-br ${s.bg} p-4 cursor-pointer" onclick="openModal(${s.id})">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/90 text-stone-800 text-[11px] font-bold shadow-sm">${txt.tag}</span>
+              ${smoothieSvg(s.colors[0], s.colors[1], s.colors[2], s.name)}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">${txt.category}</p>
+                <h3 class="mt-0.5 text-lg font-bold text-stone-900 cursor-pointer hover:text-emerald-700 transition" onclick="openModal(${s.id})">${s.name}</h3>
+                <p class="text-xs text-stone-500 mt-1">${txt.flavor}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between">
+                <span class="text-base font-extrabold text-stone-900">${formatEUR(s.price)}</span>
+                <button type="button" onclick="addToCart(${s.id})" class="px-4 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">${tr.addCard}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      catBtns.forEach((btn) => {
+        const active = btn.dataset.category === cat;
+        btn.className = active ? "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white transition" : "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+      });
+      renderProducts();
+    }
+
+    function resetFilters() { searchQuery = ""; searchDesktop.value = ""; searchMobile.value = ""; setCategory("Alle"); }
+    function addToCart(id) {
+      document.getElementById("checkout-msg").classList.add("hidden");
+      const found = cart.find((i) => i.id === id);
+      if (found) found.qty += 1; else cart.push({ id, qty: 1 });
+      renderCart();
+      showToast(t().toastAdded);
+    }
+    function changeQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((i) => i.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const tr = t();
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items");
+      const subtotalEl = document.getElementById("cart-subtotal");
+      const deliveryEl = document.getElementById("cart-delivery");
+      const checkoutBtn = document.getElementById("checkout-btn");
+      badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+      if (!cart.length) {
+        container.innerHTML = `<p class="text-center text-sm text-stone-500 py-10">${tr.cartEmpty}</p>`;
+        subtotalEl.textContent = formatEUR(0);
+        deliveryEl.textContent = tr.free;
+        checkoutBtn.disabled = true;
+        return;
+      }
+      let subtotal = 0;
+      container.innerHTML = cart.map((item) => {
+        const s = smoothies.find((p) => p.id === item.id);
+        const txt = getItemText(s);
+        subtotal += s.price * item.qty;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-stone-200">
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-stone-900 truncate">${s.name}</p>
+              <p class="text-xs text-stone-500">${formatEUR(s.price)} &middot; ${txt.tag}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeQty(${s.id}, -1)" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-sm">&minus;</button>
+              <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+              <button type="button" onclick="changeQty(${s.id}, 1)" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      subtotalEl.textContent = formatEUR(subtotal);
+	  deliveryEl.textContent = subtotal >= freeDeliveryThreshold ? tr.free : formatEUR(deliveryFee);
+      checkoutBtn.disabled = false;
+    }
+
+    const modal = document.getElementById("product-modal");
+    function openModal(id) {
+      const s = smoothies.find((p) => p.id === id);
+      if (!s) return;
+      const txt = getItemText(s);
+      selectedId = id;
+      const art = document.getElementById("modal-art");
+      art.className = `p-6 flex items-center justify-center bg-gradient-to-br ${s.bg}`;
+      art.innerHTML = smoothieSvg(s.colors[0], s.colors[1], s.colors[2], s.name);
+      document.getElementById("modal-cat").textContent = txt.category;
+      document.getElementById("modal-title").textContent = s.name;
+      document.getElementById("modal-meta").textContent = `${txt.tag} · ${txt.flavor}`;
+      document.getElementById("modal-price").textContent = formatEUR(s.price);
+      document.getElementById("modal-desc").textContent = txt.desc;
+      modal.classList.remove("hidden"); modal.classList.add("flex");
+    }
+    function closeModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); selectedId = null; }
+    const infoModal = document.getElementById("info-modal");
+
+    langSelect.addEventListener("change", () => { currentLang = I18N[langSelect.value] ? langSelect.value : "de"; localStorage.setItem(LANG_KEY, currentLang); applyLanguage(); });
+    catBtns.forEach((b) => b.addEventListener("click", () => setCategory(b.dataset.category)));
+    const onSearch = (e) => { searchQuery = e.target.value; searchDesktop.value = searchQuery; searchMobile.value = searchQuery; renderProducts(); };
+    searchDesktop.addEventListener("input", onSearch); searchMobile.addEventListener("input", onSearch);
+    resetBtn.addEventListener("click", resetFilters); emptyResetBtn.addEventListener("click", resetFilters);
+    document.getElementById("logo-reset").addEventListener("click", (e) => { e.preventDefault(); resetFilters(); });
+    document.getElementById("open-cart-btn").addEventListener("click", () => document.getElementById("cart-drawer").classList.remove("hidden"));
+    document.getElementById("close-cart-btn").addEventListener("click", () => document.getElementById("cart-drawer").classList.add("hidden"));
+    document.getElementById("cart-backdrop").addEventListener("click", () => document.getElementById("cart-drawer").classList.add("hidden"));
+    document.getElementById("close-modal-btn").addEventListener("click", closeModal);
+    document.getElementById("modal-backdrop").addEventListener("click", closeModal);
+    document.getElementById("modal-add-btn").addEventListener("click", () => { if (selectedId !== null) { addToCart(selectedId); closeModal(); } });
+
+    document.getElementById("checkout-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cart.length) return;
+
+      const checkoutBtn = document.getElementById("checkout-btn");
+      const msgBox = document.getElementById("checkout-msg");
+      const msgText = document.getElementById("checkout-msg-text");
+
+      const subtotal = cart.reduce((acc, i) => {
+        const s = smoothies.find((p) => p.id === i.id);
+        return acc + (s ? s.price * i.qty : 0);
+      }, 0);
+      const delivery = subtotal >= freeDeliveryThreshold ? 0 : deliveryFee;
+	  const total = subtotal + delivery;
+      const itemsText = cart.map((i) => {
+        const s = smoothies.find((p) => p.id === i.id);
+        return `${i.qty}x ${s.name}`;
+      }).join(", ");
+
+      const customer = {
+        name: document.getElementById("cust-name").value.trim(),
+        email: document.getElementById("cust-email").value.trim(),
+        address: document.getElementById("cust-address").value.trim(),
+        cityZip: document.getElementById("cust-city").value.trim()
+      };
+
+      saveOrderToUserDB({
+        date: new Date().toLocaleDateString("de-DE"),
+        ...customer,
+        items: itemsText,
+        total: formatEUR(total)
+      });
+
+      if (!WORKER_CHECKOUT_URL.startsWith("https://") || WORKER_CHECKOUT_URL.includes("<dein-worker>")) {
+        msgText.textContent = t().checkoutError;
+        msgBox.classList.remove("hidden");
+        return;
+      }
+
+      checkoutBtn.disabled = true;
+      showToast(t().toastRedirect);
+
+      try {
+        const res = await fetch(WORKER_CHECKOUT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ cart, customer })
+        });
+        const data = await res.json();
+        if (res.ok && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+        throw new Error(data.error || "Checkout-Fehler");
+      } catch (_) {
+        checkoutBtn.disabled = false;
+        msgText.textContent = t().checkoutError;
+        msgBox.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("clear-history-btn").addEventListener("click", () => {
+      localStorage.removeItem(ORDERS_KEY);
+      renderOrderHistory();
+    });
+
+    document.querySelectorAll(".info-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = t().info[btn.dataset.info];
+        document.getElementById("info-title").textContent = d.title;
+        document.getElementById("info-body").innerHTML = d.html;
+        infoModal.classList.remove("hidden"); infoModal.classList.add("flex");
+      });
+    });
+    document.getElementById("close-info-btn").addEventListener("click", () => { infoModal.classList.add("hidden"); infoModal.classList.remove("flex"); });
+    document.getElementById("info-backdrop").addEventListener("click", () => { infoModal.classList.add("hidden"); infoModal.classList.remove("flex"); });
+
+    // Rückkehr von Stripe Checkout anzeigen
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("checkout") === "success") {
+      cart = [];
+      const msgBox = document.getElementById("checkout-msg");
+      document.getElementById("checkout-msg-text").textContent = t().checkoutSuccess;
+      msgBox.classList.remove("hidden");
+    } else if (params.get("checkout") === "cancel") {
+      const msgBox = document.getElementById("checkout-msg");
+      document.getElementById("checkout-msg-text").textContent = t().checkoutCancel;
+      msgBox.classList.remove("hidden");
+    }
+
+async function syncCatalogFromJson() {
+  try {
+    const res = await fetch("./catalog.json", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data.items) || !data.items.length) return;
+
+    for (const item of data.items) {
+      const existing = smoothies.find((s) => s.id === item.id);
+      if (existing) {
+        existing.name = item.name;
+        existing.price = item.amountCents / 100;
+        existing.category = item.category || existing.category;
+        if (item.bg) existing.bg = item.bg;
+        if (Array.isArray(item.colors)) existing.colors = item.colors;
+      }
+      if (item.i18n) {
+        for (const lang of ["de", "en", "nl"]) {
+          if (item.i18n[lang] && I18N[lang]?.items) {
+            I18N[lang].items[item.id] = item.i18n[lang];
+          }
+        }
+      }
+    }
+
+    if (typeof freeDeliveryThreshold !== "undefined" && typeof data.freeDeliveryThresholdCents === "number") {
+      freeDeliveryThreshold = data.freeDeliveryThresholdCents / 100;
+    }
+    if (typeof deliveryFee !== "undefined" && typeof data.deliveryFeeCents === "number") {
+      deliveryFee = data.deliveryFeeCents / 100;
+    }
+
+    if (typeof renderProducts === "function") renderProducts();
+    if (typeof renderCart === "function") renderCart();
+  } catch (_) {}
+}
+
+loadUserDatabase();
+applyLanguage();
+syncCatalogFromJson();
+  </script>
+</body>
+</html>
