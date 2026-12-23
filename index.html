@@ -416,7 +416,9 @@
     }
 
     let activeCategory = "Alle", searchQuery = "", cart = [], selectedId = null, toastTimeout = null;
-    const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
+    let freeDeliveryThreshold = 18;
+	let deliveryFee = 2.90;
+	const localeMap = { de: "de-DE", en: "en-IE", nl: "nl-NL" };
     const formatEUR = (n) => n.toLocaleString(localeMap[currentLang] || "de-DE", { style: "currency", currency: "EUR" });
 
     const grid = document.getElementById("product-grid");
@@ -611,7 +613,7 @@
         `;
       }).join("");
       subtotalEl.textContent = formatEUR(subtotal);
-      deliveryEl.textContent = subtotal >= 18 ? tr.free : formatEUR(2.90);
+	  deliveryEl.textContent = subtotal >= freeDeliveryThreshold ? tr.free : formatEUR(deliveryFee);
       checkoutBtn.disabled = false;
     }
 
@@ -659,7 +661,8 @@
         const s = smoothies.find((p) => p.id === i.id);
         return acc + (s ? s.price * i.qty : 0);
       }, 0);
-      const total = subtotal >= 18 ? subtotal : subtotal + 2.90;
+      const delivery = subtotal >= freeDeliveryThreshold ? 0 : deliveryFee;
+	  const total = subtotal + delivery;
       const itemsText = cart.map((i) => {
         const s = smoothies.find((p) => p.id === i.id);
         return `${i.qty}x ${s.name}`;
