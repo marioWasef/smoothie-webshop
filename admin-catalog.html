@@ -71,7 +71,7 @@
     .preview .overlay { position: relative; z-index: 2; }
     .preview .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(11, 15, 23, .75); color: #fff; margin-bottom: 6px; }
     .preview .title { font-size: 18px; font-weight: 800; color: #0f172a; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
-    .preview .price { position: relative; z-index: 2; font-weight: 800; font-size: 15px; background: rgba(11, 15, 23, .85); color: #fff; padding: 6px 10px; border-radius: 10px; }
+    .preview .price { position: relative; z-2; font-weight: 800; font-size: 15px; background: rgba(11, 15, 23, .85); color: #fff; padding: 6px 10px; border-radius: 10px; }
     .swatches { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; gap: 5px; }
     .swatch { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); }
 
@@ -131,13 +131,33 @@
       currency: "eur",
       freeDeliveryThresholdCents: 1800,
       deliveryFeeCents: 390,
+      categories: {
+        de: {
+          "Alle": "Alle",
+          "Protein-Smoothies": "Protein-Smoothies",
+          "Frucht & Grün": "Frucht & Grün",
+          "Bowls & Extras": "Bowls & Extras"
+        },
+        en: {
+          "Alle": "All",
+          "Protein-Smoothies": "Protein smoothies",
+          "Frucht & Grün": "Fruit & greens",
+          "Bowls & Extras": "Bowls & extras"
+        },
+        nl: {
+          "Alle": "Alles",
+          "Protein-Smoothies": "Eiwitsmoothies",
+          "Frucht & Grün": "Fruit & groen",
+          "Bowls & Extras": "Bowls & extra's"
+        }
+      },
       items: [
-        { id: 1, name: "Berry Whey Boost", category: "Protein-Smoothies", amountCents: 640, bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], i18n: { de: { category: "Protein-Smoothies", tag: "32 g Protein", flavor: "Himbeere · Banane · Hafer", desc: "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." }, en: { category: "Protein-Smoothies", tag: "32 g protein", flavor: "Raspberry · Banana · Oats", desc: "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein." }, nl: { category: "Protein-Smoothies", tag: "32 g eiwit", flavor: "Framboos · Banaan · Haver", desc: "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten." } } },
-        { id: 2, name: "Matcha Mint Energy", category: "Frucht & Grün", amountCents: 690, bg: "from-emerald-100 to-teal-100", colors: ["#34d399", "#059669", "#a7f3d0"], i18n: { de: { category: "Frucht & Grün", tag: "Grüner Kick", flavor: "Matcha · Minze · Kokos", desc: "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." }, en: { category: "Frucht & Grün", tag: "Green kick", flavor: "Matcha · Mint · Coconut", desc: "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine." }, nl: { category: "Frucht & Grün", tag: "Groene kick", flavor: "Matcha · Munt · Kokos", desc: "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne." } } },
-        { id: 3, name: "Mango Maracuja Glow", category: "Frucht & Grün", amountCents: 550, bg: "from-amber-100 to-orange-100", colors: ["#fbbf24", "#f97316", "#fde68a"], i18n: { de: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Maracuja · Orange", desc: "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." }, en: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Passionfruit · Orange", desc: "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice." }, nl: { category: "Frucht & Grün", tag: "Vitamine C", flavor: "Mango · Passievrucht · Sinaasappel", desc: "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap." } } },
-        { id: 4, name: "Choco Peanut Power", category: "Protein-Smoothies", amountCents: 680, bg: "from-amber-100 to-stone-200", colors: ["#b45309", "#78350f", "#f59e0b"], i18n: { de: { category: "Protein-Smoothies", tag: "35 g Protein", flavor: "Kakao · Erdnuss · Mandel", desc: "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." }, en: { category: "Protein-Smoothies", tag: "35 g protein", flavor: "Cocoa · Peanut · Almond", desc: "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack." }, nl: { category: "Protein-Smoothies", tag: "35 g eiwit", flavor: "Cacao · Pinda · Amandel", desc: "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack." } } },
-        { id: 5, name: "Green Kale Detox", category: "Frucht & Grün", amountCents: 570, bg: "from-lime-100 to-emerald-100", colors: ["#a3e635", "#16a34a", "#ecfccb"], i18n: { de: { category: "Frucht & Grün", tag: "Ballaststoffe", "flavor": "Grünkohl · Apfel · Zitrone", desc: "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." }, en: { category: "Frucht & Grün", tag: "Fiber", flavor: "Kale · Apple · Lemon", desc: "Light and crisp with green apple, baby spinach, kale, and a splash of lemon." }, nl: { category: "Frucht & Grün", tag: "Vezels", flavor: "Boerenkool · Appel · Citroen", desc: "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen." } } },
-        { id: 6, name: "Açaí Granola Bowl", category: "Bowls & Extras", amountCents: 750, bg: "from-purple-100 to-fuchsia-100", colors: ["#c084fc", "#7e22ce", "#f472b6"], i18n: { de: { category: "Bowls & Extras", tag: "Löffel-Bowl", flavor: "Açaí · Knusper-Granola · Chia", desc: "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." }, en: { category: "Bowls & Extras", tag: "Spoon bowl", flavor: "Açaí · Crunchy granola · Chia", desc: "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries." }, nl: { category: "Bowls & Extras", tag: "Lepelbowl", flavor: "Açaí · Krokante granola · Chia", desc: "Dikke açaíbowl met krokante granola, chiazaad en verse bessen." } } }
+        { id: 1, name: "Berry Whey Boost", category: "Protein-Smoothies", amountCents: 640, bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], i18n: { de: { category: "Protein-Smoothies", tag: "32 g Protein", flavor: "Himbeere · Banane · Hafer", desc: "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." }, en: { category: "Protein smoothies", tag: "32 g protein", flavor: "Raspberry · Banana · Oats", desc: "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein." }, nl: { category: "Eiwitsmoothies", tag: "32 g eiwit", flavor: "Framboos · Banaan · Haver", desc: "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten." } } },
+        { id: 2, name: "Matcha Mint Energy", category: "Frucht & Grün", amountCents: 690, bg: "from-emerald-100 to-teal-100", colors: ["#34d399", "#059669", "#a7f3d0"], i18n: { de: { category: "Frucht & Grün", tag: "Grüner Kick", flavor: "Matcha · Minze · Kokos", desc: "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." }, en: { category: "Fruit & greens", tag: "Green kick", flavor: "Matcha · Mint · Coconut", desc: "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine." }, nl: { category: "Fruit & groen", tag: "Groene kick", flavor: "Matcha · Munt · Kokos", desc: "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne." } } },
+        { id: 3, name: "Mango Maracuja Glow", category: "Frucht & Grün", amountCents: 550, bg: "from-amber-100 to-orange-100", colors: ["#fbbf24", "#f97316", "#fde68a"], i18n: { de: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Maracuja · Orange", desc: "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." }, en: { category: "Fruit & greens", tag: "Vitamin C", flavor: "Mango · Passionfruit · Orange", desc: "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice." }, nl: { category: "Fruit & groen", tag: "Vitamine C", flavor: "Mango · Passievrucht · Sinaasappel", desc: "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap." } } },
+        { id: 4, name: "Choco Peanut Power", category: "Protein-Smoothies", amountCents: 680, bg: "from-amber-100 to-stone-200", colors: ["#b45309", "#78350f", "#f59e0b"], i18n: { de: { category: "Protein-Smoothies", tag: "35 g Protein", flavor: "Kakao · Erdnuss · Mandel", desc: "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." }, en: { category: "Protein smoothies", tag: "35 g protein", flavor: "Cocoa · Peanut · Almond", desc: "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack." }, nl: { category: "Eiwitsmoothies", tag: "35 g eiwit", flavor: "Cacao · Pinda · Amandel", desc: "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack." } } },
+        { id: 5, name: "Green Kale Detox", category: "Frucht & Grün", amountCents: 570, bg: "from-lime-100 to-emerald-100", colors: ["#a3e635", "#16a34a", "#ecfccb"], i18n: { de: { category: "Frucht & Grün", tag: "Ballaststoffe", flavor: "Grünkohl · Apfel · Zitrone", desc: "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." }, en: { category: "Fruit & greens", tag: "Fiber", flavor: "Kale · Apple · Lemon", desc: "Light and crisp with green apple, baby spinach, kale, and a splash of lemon." }, nl: { category: "Fruit & groen", tag: "Vezels", flavor: "Boerenkool · Appel · Citroen", desc: "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen." } } },
+        { id: 6, name: "Açaí Granola Bowl", category: "Bowls & Extras", amountCents: 750, bg: "from-purple-100 to-fuchsia-100", colors: ["#c084fc", "#7e22ce", "#f472b6"], i18n: { de: { category: "Bowls & Extras", tag: "Löffel-Bowl", flavor: "Açaí · Knusper-Granola · Chia", desc: "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." }, en: { category: "Bowls & extras", tag: "Spoon bowl", flavor: "Açaí · Crunchy granola · Chia", desc: "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries." }, nl: { category: "Bowls & extra's", tag: "Lepelbowl", flavor: "Açaí · Krokante granola · Chia", desc: "Dikke açaíbowl met krokante granola, chiazaad en verse bessen." } } }
       ]
     };
 
@@ -163,6 +183,22 @@
       catalog.freeDeliveryThresholdCents = Number($("freeDelivery").value || 0);
       catalog.deliveryFeeCents = Number($("deliveryFee").value || 0);
     }
+
+	function buildCategoriesMap() {
+	  const map = { de: {}, en: {}, nl: {} };
+
+	  for (const item of catalog.items || []) {
+		const baseCat = (item.category || "").trim();
+		if (!baseCat) continue;
+
+		for (const lang of LANGS) {
+		  const trCat = (item.i18n?.[lang]?.category || "").trim();
+		  map[lang][baseCat] = trCat || baseCat;
+		}
+	  }
+
+	  return map;
+	}
 
     function updateStats() {
       const items = catalog.items || [];
@@ -200,7 +236,7 @@
         const lang = activeLangById[idx] || "de";
         const i18nCur = item.i18n[lang];
 
-        const hay = `${item.name} ${item.category} ${item.extraDesc || ""} ${i18nCur.flavor || ""} ${i18nCur.desc || ""}`.toLowerCase();
+        const hay = `${item.name} ${item.category} ${item.extraDesc || ""} ${i18nCur.category || ""} ${i18nCur.flavor || ""} ${i18nCur.desc || ""}`.toLowerCase();
         if (q && !hay.includes(q)) return;
         if (cat && item.category !== cat) return;
 
@@ -223,7 +259,7 @@
               <label>Preis (Cent) <input type="number" step="10" data-f="amountCents" value="${item.amountCents ?? 0}" /></label>
             </div>
             <div class="row-2">
-              <label>Kategorie <input data-f="category" value="${esc(item.category ?? "")}" /></label>
+              <label>Kategorie (Basis-Key) <input data-f="category" value="${esc(item.category ?? "")}" /></label>
               <label>Foto-Pfad / URL <input data-f="image" placeholder="./img/berry.png" value="${esc(item.image ?? "")}" /></label>
             </div>
             <div class="colors-row">
@@ -232,6 +268,9 @@
             <div class="lang-tabs">
               ${LANGS.map(l => `<button type="button" class="lang-tab ${lang===l?"active":""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("")}
             </div>
+            <label>[${lang.toUpperCase()}] Kategorie (Übersetzung)
+              <input data-i="category" value="${esc(i18nCur.category ?? "")}" placeholder="z. B. Nutty / Nootachtig" />
+            </label>
             <div class="row-2">
               <label>[${lang.toUpperCase()}] Tag <input data-i="tag" value="${esc(i18nCur.tag ?? "")}" /></label>
               <label>[${lang.toUpperCase()}] Geschmack <input data-i="flavor" value="${esc(i18nCur.flavor ?? "")}" /></label>
@@ -256,10 +295,13 @@
           inp.addEventListener("input", () => {
             const f = inp.dataset.f;
             catalog.items[idx][f] = (f === "id" || f === "amountCents") ? Number(inp.value || 0) : inp.value;
-            if (f === "category") LANGS.forEach(l => catalog.items[idx].i18n[l].category = inp.value);
+            if (f === "category" && !catalog.items[idx].i18n.de.category) {
+              catalog.items[idx].i18n.de.category = inp.value;
+            }
             if (f === "name") card.querySelector(".title").textContent = inp.value || "Ohne Titel";
             if (f === "amountCents") card.querySelector(".price").textContent = fmtEur(inp.value);
             updateStats();
+            updateFilter();
           });
         });
 
@@ -294,6 +336,7 @@
         currency: catalog.currency,
         freeDeliveryThresholdCents: catalog.freeDeliveryThresholdCents,
         deliveryFeeCents: catalog.deliveryFeeCents,
+        categories: buildCategoriesMap(),
         items: catalog.items.map(it => {
           const copy = structuredClone(it);
           if (!copy.image) delete copy.image;
@@ -308,7 +351,13 @@
       const f = e.target.files?.[0];
       if (!f) return;
       const p = JSON.parse(await f.text());
-      catalog = { currency: p.currency || "eur", freeDeliveryThresholdCents: p.freeDeliveryThresholdCents ?? 1800, deliveryFeeCents: p.deliveryFeeCents ?? 390, items: Array.isArray(p.items) ? p.items : [] };
+      catalog = {
+        currency: p.currency || "eur",
+        freeDeliveryThresholdCents: p.freeDeliveryThresholdCents ?? 1800,
+        deliveryFeeCents: p.deliveryFeeCents ?? 390,
+        categories: p.categories || structuredClone(SEED_CATALOG.categories),
+        items: Array.isArray(p.items) ? p.items : []
+      };
       render();
       toast(`${catalog.items.length} Produkte aus Datei geladen`);
     });
@@ -318,7 +367,11 @@
       catalog.items.unshift({
         id: nextId(), name: "Neuer Titel", category: "Frucht & Grün", amountCents: 590,
         bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], image: "", extraDesc: "",
-        i18n: { de: { category: "Frucht & Grün", tag: "Neu", flavor: "", desc: "" }, en: { category: "Fruit & Greens", tag: "New", flavor: "", desc: "" }, nl: { category: "Fruit & Groen", tag: "Nieuw", flavor: "", desc: "" } }
+        i18n: {
+          de: { category: "Frucht & Grün", tag: "Neu", flavor: "", desc: "" },
+          en: { category: "Fruit & greens", tag: "New", flavor: "", desc: "" },
+          nl: { category: "Fruit & groen", tag: "Nieuw", flavor: "", desc: "" }
+        }
       });
       render();
       toast("Neues Produkt angelegt");
