@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smoothie Bar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7faf8; color: #14201a; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; background: #fff; border-bottom: 1px solid #e2e8e4; }
+    .controls { display: flex; gap: 12px; align-items: center; }
+    main { max-width: 960px; margin: 32px auto; padding: 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { background: #fff; border: 1px solid #e2e8e4; border-radius: 12px; padding: 18px; }
+    .btn { background: #1f7a4c; color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Smoothie Bar</strong>
+    <div class="controls">
+      <label for="langSelect" data-i18n="langLabel">Sprache</label>
+      <select id="langSelect" aria-label="Sprache">
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+        <option value="nl">Nederlands</option>
+      </select>
+      <button class="btn" type="button" data-i18n="cartBtn">Warenkorb (0)</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 data-i18n="heroTitle">Frische Smoothies &amp; Proteinshakes</h1>
+    <div class="grid">
+      <article class="card">
+        <h3>Mango Glow Smoothie</h3>
+        <p data-i18n="p1Desc">Mango, Maracuja, Kokoswasser</p>
+        <p><strong>€5,90</strong></p>
+        <button class="btn" type="button" data-i18n="addBtn">In den Warenkorb</button>
+      </article>
+      <article class="card">
+        <h3>Berry Whey Protein</h3>
+        <p data-i18n="p2Desc">Erdbeere, Heidelbeere, 30g Protein</p>
+        <p><strong>€6,90</strong></p>
+        <button class="btn" type="button" data-i18n="addBtn">In den Warenkorb</button>
+      </article>
+      <article class="card">
+        <h3>Green Matcha Boost</h3>
+        <p data-i18n="p3Desc">Spinat, Banane, Matcha, Haferdrink</p>
+        <p><strong>€6,40</strong></p>
+        <button class="btn" type="button" data-i18n="addBtn">In den Warenkorb</button>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    const I18N = {
+      de: {
+        langLabel: "Sprache",
+        cartBtn: "Warenkorb (0)",
+        heroTitle: "Frische Smoothies & Proteinshakes",
+        p1Desc: "Mango, Maracuja, Kokoswasser",
+        p2Desc: "Erdbeere, Heidelbeere, 30g Protein",
+        p3Desc: "Spinat, Banane, Matcha, Haferdrink",
+        addBtn: "In den Warenkorb"
+      },
+      en: {
+        langLabel: "Language",
+        cartBtn: "Cart (0)",
+        heroTitle: "Fresh smoothies & protein shakes",
+        p1Desc: "Mango, passionfruit, coconut water",
+        p2Desc: "Strawberry, blueberry, 30g protein",
+        p3Desc: "Spinach, banana, matcha, oat drink",
+        addBtn: "Add to cart"
+      },
+      nl: {
+        langLabel: "Taal",
+        cartBtn: "Winkelwagen (0)",
+        heroTitle: "Verse smoothies & eiwitshakes",
+        p1Desc: "Mango, passievrucht, kokoswater",
+        p2Desc: "Aardbei, bosbes, 30g eiwit",
+        p3Desc: "Spinazie, banaan, matcha, haverdrank",
+        addBtn: "In winkelwagen"
+      }
+    };
+
+    const STORAGE_KEY = "smoothie_lang";
+    const select = document.getElementById("langSelect");
+
+    function applyLanguage(lang) {
+      const dict = I18N[lang] || I18N.de;
+      document.documentElement.lang = lang in I18N ? lang : "de";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const initialLang = saved && I18N[saved] ? saved : "de";
+    select.value = initialLang;
+    applyLanguage(initialLang);
+
+    select.addEventListener("change", () => {
+      const nextLang = select.value;
+      localStorage.setItem(STORAGE_KEY, nextLang);
+      applyLanguage(nextLang);
+    });
+  </script>
+</body>
+</html>

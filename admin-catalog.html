@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BerryBoost Catalog Studio</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182134;
+      --border: #27344d;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #fb7185;
+      --accent-2: #a855f7;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top left, #1c1630 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center;
+      background: rgba(18, 24, 38, 0.92); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 20px; position: sticky; top: 12px; z-index: 20;
+    }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, .file-btn {
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      padding: 9px 13px; border-radius: 10px; font: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+    button.danger { border-color: rgba(244, 63, 94, .45); color: #fda4af; }
+    input[type="file"] { display: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    .stat .k { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .stat .v { font-size: 22px; font-weight: 700; margin-top: 4px; }
+
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; }
+    .grid-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .toolbar input, .toolbar select {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font: inherit; font-size: 13px;
+    }
+    .toolbar input { flex: 1 1 240px; }
+
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+    input, textarea, select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 11px; border-radius: 10px; font: inherit; font-size: 13px;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    input[type="color"] { padding: 2px; height: 38px; cursor: pointer; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .product-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .preview { position: relative; height: 132px; padding: 16px; display: flex; justify-content: space-between; align-items: flex-end; overflow: hidden; }
+    .preview img.bg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
+    .preview .overlay { position: relative; z-index: 2; }
+    .preview .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(11, 15, 23, .75); color: #fff; margin-bottom: 6px; }
+    .preview .title { font-size: 18px; font-weight: 800; color: #0f172a; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+    .preview .price { position: relative; z-index: 2; font-weight: 800; font-size: 15px; background: rgba(11, 15, 23, .85); color: #fff; padding: 6px 10px; border-radius: 10px; }
+    .swatches { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; gap: 5px; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 76px 1fr 110px; gap: 10px; }
+    .colors-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .lang-tabs { display: flex; gap: 6px; }
+    .lang-tab { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .lang-tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .extra-desc-box { border: 1px dashed var(--border); border-radius: 12px; padding: 10px; background: rgba(11,15,23,.45); }
+    .card-footer { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); margin-top: auto; }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: var(--panel-2); border: 1px solid var(--ok); color: var(--text); padding: 10px 14px; border-radius: 12px; font-size: 13px; opacity: 0; transition: .2s ease; pointer-events: none; z-index: 50; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <h1>BerryBoost Catalog Studio</h1>
+        <p>Alle 6 Produkte sind direkt vorgeladen – optional eigene <code>catalog.json</code> importieren &amp; exportieren</p>
+      </div>
+      <div class="actions">
+        <label class="file-btn">catalog.json laden<input type="file" id="fileInput" accept=".json,application/json" /></label>
+        <button id="resetSeedBtn" type="button">Original-Produkte laden</button>
+        <button class="primary" id="addBtn" type="button">+ Neues Produkt</button>
+        <button id="copyJsonBtn" type="button">JSON kopieren</button>
+        <button id="downloadBtn" type="button">catalog.json herunterladen</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Produkte</div><div class="v" id="statCount">0</div></div>
+      <div class="stat"><div class="k">Ø Preis</div><div class="v" id="statAvg">0,00 €</div></div>
+      <div class="stat"><div class="k">Versandkostenfrei ab</div><div class="v" id="statFree">18,00 €</div></div>
+      <div class="stat"><div class="k">Liefergebühr</div><div class="v" id="statFee">3,90 €</div></div>
+    </div>
+
+    <div class="panel grid-meta">
+      <label>Währung <input id="currency" value="eur" /></label>
+      <label>Versandkostenfrei ab (Cent) <input id="freeDelivery" type="number" step="10" value="1800" /></label>
+      <label>Liefergebühr (Cent) <input id="deliveryFee" type="number" step="10" value="390" /></label>
+    </div>
+
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Produkte nach Titel, Kategorie oder Beschreibung durchsuchen…" />
+      <select id="categoryFilter"><option value="">Alle Kategorien</option></select>
+    </div>
+
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SEED_CATALOG = {
+      currency: "eur",
+      freeDeliveryThresholdCents: 1800,
+      deliveryFeeCents: 390,
+      items: [
+        { id: 1, name: "Berry Whey Boost", category: "Protein-Smoothies", amountCents: 640, bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], i18n: { de: { category: "Protein-Smoothies", tag: "32 g Protein", flavor: "Himbeere · Banane · Hafer", desc: "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein." }, en: { category: "Protein-Smoothies", tag: "32 g protein", flavor: "Raspberry · Banana · Oats", desc: "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein." }, nl: { category: "Protein-Smoothies", tag: "32 g eiwit", flavor: "Framboos · Banaan · Haver", desc: "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten." } } },
+        { id: 2, name: "Matcha Mint Energy", category: "Frucht & Grün", amountCents: 690, bg: "from-emerald-100 to-teal-100", colors: ["#34d399", "#059669", "#a7f3d0"], i18n: { de: { category: "Frucht & Grün", tag: "Grüner Kick", flavor: "Matcha · Minze · Kokos", desc: "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein." }, en: { category: "Frucht & Grün", tag: "Green kick", flavor: "Matcha · Mint · Coconut", desc: "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine." }, nl: { category: "Frucht & Grün", tag: "Groene kick", flavor: "Matcha · Munt · Kokos", desc: "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne." } } },
+        { id: 3, name: "Mango Maracuja Glow", category: "Frucht & Grün", amountCents: 550, bg: "from-amber-100 to-orange-100", colors: ["#fbbf24", "#f97316", "#fde68a"], i18n: { de: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Maracuja · Orange", desc: "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft." }, en: { category: "Frucht & Grün", tag: "Vitamin C", flavor: "Mango · Passionfruit · Orange", desc: "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice." }, nl: { category: "Frucht & Grün", tag: "Vitamine C", flavor: "Mango · Passievrucht · Sinaasappel", desc: "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap." } } },
+        { id: 4, name: "Choco Peanut Power", category: "Protein-Smoothies", amountCents: 680, bg: "from-amber-100 to-stone-200", colors: ["#b45309", "#78350f", "#f59e0b"], i18n: { de: { category: "Protein-Smoothies", tag: "35 g Protein", flavor: "Kakao · Erdnuss · Mandel", desc: "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack." }, en: { category: "Protein-Smoothies", tag: "35 g protein", flavor: "Cocoa · Peanut · Almond", desc: "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack." }, nl: { category: "Protein-Smoothies", tag: "35 g eiwit", flavor: "Cacao · Pinda · Amandel", desc: "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack." } } },
+        { id: 5, name: "Green Kale Detox", category: "Frucht & Grün", amountCents: 570, bg: "from-lime-100 to-emerald-100", colors: ["#a3e635", "#16a34a", "#ecfccb"], i18n: { de: { category: "Frucht & Grün", tag: "Ballaststoffe", "flavor": "Grünkohl · Apfel · Zitrone", desc: "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone." }, en: { category: "Frucht & Grün", tag: "Fiber", flavor: "Kale · Apple · Lemon", desc: "Light and crisp with green apple, baby spinach, kale, and a splash of lemon." }, nl: { category: "Frucht & Grün", tag: "Vezels", flavor: "Boerenkool · Appel · Citroen", desc: "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen." } } },
+        { id: 6, name: "Açaí Granola Bowl", category: "Bowls & Extras", amountCents: 750, bg: "from-purple-100 to-fuchsia-100", colors: ["#c084fc", "#7e22ce", "#f472b6"], i18n: { de: { category: "Bowls & Extras", tag: "Löffel-Bowl", flavor: "Açaí · Knusper-Granola · Chia", desc: "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren." }, en: { category: "Bowls & Extras", tag: "Spoon bowl", flavor: "Açaí · Crunchy granola · Chia", desc: "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries." }, nl: { category: "Bowls & Extras", tag: "Lepelbowl", flavor: "Açaí · Krokante granola · Chia", desc: "Dikke açaíbowl met krokante granola, chiazaad en verse bessen." } } }
+      ]
+    };
+
+    const LANGS = ["de", "en", "nl"];
+    const activeLangById = {};
+    let catalog = structuredClone(SEED_CATALOG);
+    const $ = (id) => document.getElementById(id);
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+    const fmtEur = (c) => ((Number(c) || 0) / 100).toFixed(2).replace(".", ",") + " €";
+    const grad = (cols) => `linear-gradient(135deg, ${cols?.[0] || "#fda4af"} 0%, ${cols?.[2] || "#fde68a"} 55%, ${cols?.[1] || "#c084fc"} 100%)`;
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const nextId = () => catalog.items.reduce((m, i) => Math.max(m, Number(i.id) || 0), 0) + 1;
+
+    function syncMeta() {
+      catalog.currency = ($("currency").value || "eur").trim();
+      catalog.freeDeliveryThresholdCents = Number($("freeDelivery").value || 0);
+      catalog.deliveryFeeCents = Number($("deliveryFee").value || 0);
+    }
+
+    function updateStats() {
+      const items = catalog.items || [];
+      $("statCount").textContent = items.length;
+      const avg = items.length ? items.reduce((s, i) => s + (Number(i.amountCents) || 0), 0) / items.length : 0;
+      $("statAvg").textContent = fmtEur(avg);
+      $("statFree").textContent = fmtEur(catalog.freeDeliveryThresholdCents);
+      $("statFee").textContent = fmtEur(catalog.deliveryFeeCents);
+    }
+
+    function updateFilter() {
+      const sel = $("categoryFilter");
+      const cur = sel.value;
+      const cats = [...new Set(catalog.items.map(i => i.category).filter(Boolean))];
+      sel.innerHTML = `<option value="">Alle Kategorien</option>` + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      if (cats.includes(cur)) sel.value = cur;
+    }
+
+    function render() {
+      $("currency").value = catalog.currency ?? "eur";
+      $("freeDelivery").value = catalog.freeDeliveryThresholdCents ?? 1800;
+      $("deliveryFee").value = catalog.deliveryFeeCents ?? 390;
+      updateStats();
+      updateFilter();
+
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const cat = $("categoryFilter").value;
+      const box = $("cards");
+      box.innerHTML = "";
+
+      catalog.items.forEach((item, idx) => {
+        item.colors = Array.isArray(item.colors) ? item.colors : ["#fb7185", "#9333ea", "#fda4af"];
+        item.i18n = item.i18n || {};
+        LANGS.forEach(l => item.i18n[l] = item.i18n[l] || { category: item.category || "", tag: "", flavor: "", desc: "" });
+        const lang = activeLangById[idx] || "de";
+        const i18nCur = item.i18n[lang];
+
+        const hay = `${item.name} ${item.category} ${item.extraDesc || ""} ${i18nCur.flavor || ""} ${i18nCur.desc || ""}`.toLowerCase();
+        if (q && !hay.includes(q)) return;
+        if (cat && item.category !== cat) return;
+
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <div class="preview" style="background:${grad(item.colors)}">
+            ${item.image ? `<img class="bg-photo" src="${esc(item.image)}" alt="${esc(item.name)}" onerror="this.style.display='none'" />` : ""}
+            <div class="swatches">${[0,1,2].map(i => `<span class="swatch" style="background:${esc(item.colors[i] || "#fff")}"></span>`).join("")}</div>
+            <div class="overlay">
+              <div class="badge">${esc(i18nCur.tag || item.category || "Produkt")}</div>
+              <div class="title">${esc(item.name || "Ohne Titel")}</div>
+            </div>
+            <div class="price">${fmtEur(item.amountCents)}</div>
+          </div>
+          <div class="card-body">
+            <div class="row-3">
+              <label>ID <input type="number" data-f="id" value="${item.id ?? idx + 1}" /></label>
+              <label>Titel / Name <input data-f="name" value="${esc(item.name ?? "")}" /></label>
+              <label>Preis (Cent) <input type="number" step="10" data-f="amountCents" value="${item.amountCents ?? 0}" /></label>
+            </div>
+            <div class="row-2">
+              <label>Kategorie <input data-f="category" value="${esc(item.category ?? "")}" /></label>
+              <label>Foto-Pfad / URL <input data-f="image" placeholder="./img/berry.png" value="${esc(item.image ?? "")}" /></label>
+            </div>
+            <div class="colors-row">
+              ${[0,1,2].map(ci => `<label>Farbe ${ci+1}<input type="color" data-c="${ci}" value="${esc(item.colors[ci] || "#fb7185")}" /></label>`).join("")}
+            </div>
+            <div class="lang-tabs">
+              ${LANGS.map(l => `<button type="button" class="lang-tab ${lang===l?"active":""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("")}
+            </div>
+            <div class="row-2">
+              <label>[${lang.toUpperCase()}] Tag <input data-i="tag" value="${esc(i18nCur.tag ?? "")}" /></label>
+              <label>[${lang.toUpperCase()}] Geschmack <input data-i="flavor" value="${esc(i18nCur.flavor ?? "")}" /></label>
+            </div>
+            <label>[${lang.toUpperCase()}] Beschreibung <textarea data-i="desc">${esc(i18nCur.desc ?? "")}</textarea></label>
+            <div class="extra-desc-box">
+              <label>Zusätzliche Beschreibung / Notiz (optional)
+                <textarea data-f="extraDesc" placeholder="z. B. Allergene, Zubereitungshinweis, interne Notiz…">${esc(item.extraDesc ?? "")}</textarea>
+              </label>
+            </div>
+            <div class="card-footer">
+              <div style="display:flex;gap:8px;">
+                <button type="button" data-act="clone">Klonen</button>
+                <button type="button" class="danger" data-act="del">Löschen</button>
+              </div>
+              <span style="font-size:12px;color:var(--muted);align-self:center;">${fmtEur(item.amountCents)}</span>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll("[data-f]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const f = inp.dataset.f;
+            catalog.items[idx][f] = (f === "id" || f === "amountCents") ? Number(inp.value || 0) : inp.value;
+            if (f === "category") LANGS.forEach(l => catalog.items[idx].i18n[l].category = inp.value);
+            if (f === "name") card.querySelector(".title").textContent = inp.value || "Ohne Titel";
+            if (f === "amountCents") card.querySelector(".price").textContent = fmtEur(inp.value);
+            updateStats();
+          });
+        });
+
+        card.querySelectorAll("[data-c]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            catalog.items[idx].colors[Number(inp.dataset.c)] = inp.value;
+            card.querySelector(".preview").style.background = grad(catalog.items[idx].colors);
+            card.querySelectorAll(".swatch")[Number(inp.dataset.c)].style.background = inp.value;
+          });
+        });
+
+        card.querySelectorAll("[data-lang]").forEach(btn => btn.addEventListener("click", () => { activeLangById[idx] = btn.dataset.lang; render(); }));
+        card.querySelectorAll("[data-i]").forEach(inp => inp.addEventListener("input", () => { catalog.items[idx].i18n[lang][inp.dataset.i] = inp.value; }));
+
+        card.querySelector('[data-act="clone"]').addEventListener("click", () => {
+          const copy = structuredClone(catalog.items[idx]);
+          copy.id = nextId();
+          copy.name = `${copy.name} (Kopie)`;
+          catalog.items.splice(idx + 1, 0, copy);
+          render();
+          toast("Produkt geklont");
+        });
+        card.querySelector('[data-act="del"]').addEventListener("click", () => { catalog.items.splice(idx, 1); render(); toast("Produkt gelöscht"); });
+
+        box.appendChild(card);
+      });
+    }
+
+    function exportJson() {
+      syncMeta();
+      const out = {
+        currency: catalog.currency,
+        freeDeliveryThresholdCents: catalog.freeDeliveryThresholdCents,
+        deliveryFeeCents: catalog.deliveryFeeCents,
+        items: catalog.items.map(it => {
+          const copy = structuredClone(it);
+          if (!copy.image) delete copy.image;
+          if (!copy.extraDesc) delete copy.extraDesc;
+          return copy;
+        })
+      };
+      return JSON.stringify(out, null, 2);
+    }
+
+    $("fileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const p = JSON.parse(await f.text());
+      catalog = { currency: p.currency || "eur", freeDeliveryThresholdCents: p.freeDeliveryThresholdCents ?? 1800, deliveryFeeCents: p.deliveryFeeCents ?? 390, items: Array.isArray(p.items) ? p.items : [] };
+      render();
+      toast(`${catalog.items.length} Produkte aus Datei geladen`);
+    });
+
+    $("resetSeedBtn").addEventListener("click", () => { catalog = structuredClone(SEED_CATALOG); render(); toast("Original-Produkte geladen"); });
+    $("addBtn").addEventListener("click", () => {
+      catalog.items.unshift({
+        id: nextId(), name: "Neuer Titel", category: "Frucht & Grün", amountCents: 590,
+        bg: "from-pink-100 to-rose-100", colors: ["#fb7185", "#9333ea", "#fda4af"], image: "", extraDesc: "",
+        i18n: { de: { category: "Frucht & Grün", tag: "Neu", flavor: "", desc: "" }, en: { category: "Fruit & Greens", tag: "New", flavor: "", desc: "" }, nl: { category: "Fruit & Groen", tag: "Nieuw", flavor: "", desc: "" } }
+      });
+      render();
+      toast("Neues Produkt angelegt");
+    });
+    $("copyJsonBtn").addEventListener("click", async () => { await navigator.clipboard.writeText(exportJson()); toast("JSON kopiert"); });
+    $("downloadBtn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([exportJson()], { type: "application/json" }));
+      a.download = "catalog.json";
+      a.click();
+      toast("catalog.json heruntergeladen");
+    });
+    ["currency", "freeDelivery", "deliveryFee"].forEach(id => $(id).addEventListener("input", () => { syncMeta(); updateStats(); }));
+    $("searchInput").addEventListener("input", render);
+    $("categoryFilter").addEventListener("change", render);
+
+    render();
+  </script>
+</body>
+</html>
