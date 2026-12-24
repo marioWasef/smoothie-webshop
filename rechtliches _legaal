@@ -21,3 +21,41 @@ Du kannst nicht einfach „einfach loslegen“ – für einen echten Smoothie-Sh
 3. Was du jetzt sofort machen kannst (ohne Risiko)
  * Deine Webseite als Prototyp mit catalog.json und Cloudflare Pages weiterbauen (am besten noch ohne echtes Bezahlen/Live-Verkauf).
  * Parallel BOIP + KVK für „Berry Boost“ prüfen – falls der Name schon belegt ist, kannst du ihn in deinem catalog.json/HTML jetzt noch in 2 Minuten ändern, bevor du Geld in Logos, Becher oder eine Domain steckst.
+
+
+
+
+
+
+muss ich dann ab anmeldung kvk dann iwas nachweisen wie verkaufszahlen oder so?? Ausgaben
+
+Ja, die Anmeldung kostet 2026 einmalig € 85,15 (keine Jahresgebühr). Die Rechnung kommt nach dem Termin per E-Mail und du kannst sie später als Betriebsausgabe absetzen.
+Da du aktuell noch nichts verkaufst, musst du dich jetzt noch nicht sofort anmelden: Du kannst deinen Webshop in Ruhe als Prototyp fertigbauen. Die Pflicht beginnt erst ab 1 Woche vor bis spätestens 1 Woche nach deinem offiziellen Startdatum – also dann, wenn du wirklich anfängst zu verkaufen oder erste geschäftliche Verpflichtungen eingehst (z. B. Ware/Zutaten einkaufen, Bezahlfunktion live schalten).
+Was du für die KVK-Anmeldung (eenmanszaak) brauchst
+ * Online-Formular auf kvk.nl (ca. 15 Min.):
+   * DigiD zum Einloggen
+   * Handelsnaam (dein Shop-Name, vorher im KVK-Naamchecker prüfen)
+   * Startdatum & kurze Beschreibung deiner Tätigkeit (z. B. detailhandel via internet / Smoothie-Verkauf, daraus wird deine SBI-Code bestimmt)
+   * Geschäftsadresse, E-Mail, Website & Telefonnummer (Tipp: Wenn deine Wohnadresse nicht öffentlich im Register stehen soll, kannst du eine abweichende Postadresse angeben und die Besuchsadresse abschirmen lassen.)
+ * Kurzer Termin vor Ort im KVK-Büro:
+   * Gültiger Ausweis (Reisepass oder Personalausweis)
+   * Falls du einen gewerblichen Raum mietest: den unterschriebenen Mietvertrag
+Was danach automatisch passiert
+Die KVK meldet deine Daten direkt an den Belastingdienst weiter – du musst dich dort nicht extra anmelden. Kurz darauf bekommst du deine BTW-Nummer (Umsatzsteuer-ID) per Post. Wenn du im ersten Jahr unter € 20.000 Umsatz erwartest, kannst du dir später auch die KOR (Kleineondernemersregeling) anschauen.
+
+
+
+
+
+Qo muss ich die excel beim finanzamt abgeben ? Geht online
+
+Ja, das läuft komplett online – und deine Excel-Datei lädst du nirgendwo hoch. Du trägst die Summen dort einfach manuell in ein Formular ein.
+Wo du was abgibst
+ * Quartalsweise BTW-Aangifte (Umsatzsteuer): Im Portal Mijn Belastingdienst Zakelijk (mijnzakelijk.belastingdienst.nl) – bei einer eenmanszaak loggst du dich dort mit deinem DigiD ein. Unter Btw → Btw-aangifte gibst du nur die Endsummen ein (Umsatz/berechnete BTW minus Vorsteuer/abziehbare BTW aus deinen Belegen). Alternativ geht das auch über Buchhaltungssoftware oder einen Steuerberater.
+ * Jährliche Einkommensteuer (inkomstenbelasting): Über Mijn Belastingdienst (mit DigiD) – dort füllst du den Unternehmertteil mit deinem Jahresgewinn aus.
+Was „keine monatliche Meldung deiner Verkaufszahlen“ in der Praxis heißt
+ * Kein Live-Feed ans Finanzamt: Weder dein Shop noch deine Excel-Tabelle senden einzelne Smoothie-Bestellungen automatisch an den Belastingdienst.
+ * Für die BTW-Erklärung: Du brauchst pro Quartal nur die Summen (plus ggf. das passende Tarif-Feld – bei Lebensmitteln/Getränken greift oft der ermäßigte Satz, bei anderen Sachen 21 %, das prüfst du im Formular bzw. mit dem Belastingdienst).
+ * Wann du die Excel-/Beleg-Mappe wirklich brauchst: Wenn du selbst die Summen ausrechnest, wenn du eine Korrektur (suppletie) machst – oder falls irgendwann eine Prüfung ansteht.
+Kurzer Tipp für den Alltag
+Mach aus deiner Excel-Tabelle eine saubere Einnahmen-/Ausgaben-Liste (Datum, Beschreibung, Netto, BTW, Brutto) und lege die PDFs/Fotos der Rechnungen in einen Ordner mit demselben Namen oder Datum ab. So tippst du am Quartalsende in wenigen Minuten die Zahlen in Mijn Belastingdienst Zakelijk ab und zahlst (falls fällig) direkt per iDEAL | Wero.
