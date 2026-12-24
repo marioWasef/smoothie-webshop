@@ -627,7 +627,11 @@
     }
 
 
-
+	function setCategory(cat) {
+	  activeCategory = cat;
+	  renderCategoryNav();
+	  renderProducts();
+	}
 
 
 	function renderCategoryNav() {
@@ -641,10 +645,11 @@
 	  nav.innerHTML = cats.map((cat) => {
 		const active = activeCategory === cat;
 		const sampleItem = smoothies.find((s) => s.category === cat);
-		const i18nCat = sampleItem ? t().items?.[sampleItem.id]?.category : null;
+		const i18nCat = sampleItem ? tr.items?.[sampleItem.id]?.category : null;
+
 		const label = cat === "Alle"
 		  ? (tr.categories?.["Alle"] || "Alle")
-		  : (i18nCat || tr.categories?.[cat] || cat);
+		  : (tr.categories?.[cat] || i18nCat || cat);
 
 		const cls = active
 		  ? "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white transition"
@@ -656,12 +661,6 @@
 	  nav.querySelectorAll(".cat-btn").forEach((btn) => {
 		btn.addEventListener("click", () => setCategory(btn.dataset.category));
 	  });
-	}
-
-	function setCategory(cat) {
-	  activeCategory = cat;
-	  renderCategoryNav();
-	  renderProducts();
 	}
 
 
@@ -879,6 +878,34 @@
 			}
 		  }
 		}
+		
+			
+		
+		if (data.categories && typeof data.categories === "object") {
+		  for (const lang of ["de", "en", "nl"]) {
+			if (data.categories[lang] && I18N[lang]) {
+			  I18N[lang].categories = {
+				...(I18N[lang].categories || {}),
+				...data.categories[lang]
+			  };
+			}
+		  }
+		}
+
+		for (const item of data.items) {
+		  const baseCat = item.category;
+		  if (!baseCat || !item.i18n) continue;
+		  for (const lang of ["de", "en", "nl"]) {
+			const translatedCat = item.i18n[lang]?.category;
+			if (translatedCat && I18N[lang]) {
+			  I18N[lang].categories = I18N[lang].categories || {};
+			  if (!I18N[lang].categories[baseCat]) {
+				I18N[lang].categories[baseCat] = translatedCat;
+			  }
+			}
+		  }
+		}
+				
 
         if (typeof freeDeliveryThreshold !== "undefined" && typeof data.freeDeliveryThresholdCents === "number") {
           freeDeliveryThreshold = data.freeDeliveryThresholdCents / 100;
