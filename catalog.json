@@ -2,69 +2,92 @@
   "currency": "eur",
   "freeDeliveryThresholdCents": 1800,
   "deliveryFeeCents": 390,
+  "categories": {
+    "de": {
+      "New Nut Bommb": "Neu Nussiges Erlebnis",
+      "Soda Refreshment": "Soda Erfrischung",
+      "Protein-Smoothies": "Protein-Smoothies",
+      "Frucht & Grün": "Frucht & Grün",
+      "Bowls & Extras": "Bowls & Extras"
+    },
+    "en": {
+      "New Nut Bommb": "New Nut Bomb",
+      "Soda Refreshment": "Soda Refreshment",
+      "Protein-Smoothies": "Protein smoothies",
+      "Frucht & Grün": "Fruit & greens",
+      "Bowls & Extras": "Bowls & extras"
+    },
+    "nl": {
+      "New Nut Bommb": "Nieuw Noten Explosie",
+      "Soda Refreshment": "Soda verfrissing",
+      "Protein-Smoothies": "Eiwitsmoothies",
+      "Frucht & Grün": "Fruit & groen",
+      "Bowls & Extras": "Bowls & extra's"
+    }
+  },
   "items": [
     {
       "id": 8,
-      "name": "Nuss-Bombe",
-      "category": "neu Nussig",
+      "name": "Nutty flavor – creamy with nougat and caramel",
+      "category": "New Nut Bommb",
       "amountCents": 590,
       "bg": "from-pink-100 to-rose-100",
       "colors": [
         "#fb7185",
         "#9333ea",
-        "#fda4af"
+        "#8c0000"
       ],
       "i18n": {
         "de": {
-          "category": "neu Nussig",
-          "tag": "Neu NussBombe",
-          "flavor": "Neu Nuss Bombe",
-          "desc": "nussiger Geschmack - cremig mit nougat und caramel"
+          "category": "Neu Nussiges Erlebnis",
+          "tag": "Nuss",
+          "flavor": "Nuss Nougat Caramel",
+          "desc": "nussiger Geschmack trifft auf Nougat Creme "
         },
         "en": {
-          "category": "neu Nussig",
-          "tag": "nutty experience",
-          "flavor": "New Nut Bomb",
+          "category": "New Nut Bomb",
+          "tag": "New Nuts",
+          "flavor": "Noten Nougat Caramel",
           "desc": "Nutty flavor – creamy with nougat and caramel"
         },
         "nl": {
-          "category": "neu Nussig",
-          "tag": "Nieuw",
-          "flavor": "New Noten Bomb",
-          "desc": "Nootachtige smaak – romig met noga en karamel"
+          "category": "Nieuw Noten Explosie",
+          "tag": "Noten Explosie",
+          "flavor": "Noten Nougat Caramel",
+          "desc": "noten Smak ontmoet nougat "
         }
       }
     },
     {
       "id": 7,
-      "name": "Soda crash",
-      "category": "Fruchtig & Spritzig",
-      "amountCents": 560,
+      "name": "Soda Kiwi",
+      "category": "Soda Refreshment",
+      "amountCents": 590,
       "bg": "from-pink-100 to-rose-100",
       "colors": [
-        "#88e3a4",
-        "#35bbe8",
-        "#fda4af"
+        "#94d8c4",
+        "#ffffff",
+        "#bac486"
       ],
       "image": "img/KiwiSoda.png",
       "i18n": {
         "de": {
-          "category": "Fruchtig & Spritzig",
-          "tag": "Soda refresh ",
-          "flavor": "Kiwi Soda",
-          "desc": "spritziger fruchtig"
+          "category": "Soda Erfrischung",
+          "tag": "Soda Saft",
+          "flavor": "Kiwi Limette",
+          "desc": "erfrischende, leckerer Kiwi und Limetten geschmack"
         },
         "en": {
-          "category": "Fruchtig & Spritzig",
-          "tag": "Soda refresh ",
-          "flavor": "Kiwi Soda",
-          "desc": "refreshing tasty"
+          "category": "Soda Refreshment",
+          "tag": "Soda juice",
+          "flavor": "Kiwi Lime",
+          "desc": "refreshing tasty Kiwi and Lime"
         },
         "nl": {
-          "category": "Fruchtig & Spritzig",
-          "tag": "Soda refresh ",
-          "flavor": "Kiwi Soda",
-          "desc": "refreshing "
+          "category": "Soda verfrissing",
+          "tag": "Sodad Kiwi",
+          "flavor": "Kiwi Limet",
+          "desc": ""
         }
       }
     },
@@ -87,13 +110,13 @@
           "desc": "Cremiger Protein-Shake nach dem Training mit Beerenmix, Haferflocken und pflanzlichem oder Whey-Protein."
         },
         "en": {
-          "category": "Protein-Smoothies",
+          "category": "Protein smoothies",
           "tag": "32 g protein",
           "flavor": "Raspberry · Banana · Oats",
           "desc": "Creamy post-workout protein shake with berries, rolled oats, and plant or whey protein."
         },
         "nl": {
-          "category": "Protein-Smoothies",
+          "category": "Eiwitsmoothies",
           "tag": "32 g eiwit",
           "flavor": "Framboos · Banaan · Haver",
           "desc": "Romige eiwitshake na het sporten met bessenmix, havermout en plantaardige of whey-eiwitten."
@@ -119,13 +142,13 @@
           "desc": "Erfrischender Matcha-Smoothie mit frischer Minze, cremiger Kokosmilch und sanftem Koffein."
         },
         "en": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & greens",
           "tag": "Green kick",
           "flavor": "Matcha · Mint · Coconut",
           "desc": "Refreshing matcha smoothie with fresh mint, creamy coconut milk, and gentle caffeine."
         },
         "nl": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & groen",
           "tag": "Groene kick",
           "flavor": "Matcha · Munt · Kokos",
           "desc": "Verfrissende matchasmoothie met verse munt, romige kokosmelk en lichte cafeïne."
@@ -151,13 +174,13 @@
           "desc": "Sonniger Tropen-Smoothie aus reifer Mango, spritziger Maracuja und frisch gepresstem Orangensaft."
         },
         "en": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & greens",
           "tag": "Vitamin C",
           "flavor": "Mango · Passionfruit · Orange",
           "desc": "Sunny tropical smoothie made with ripe mango, tangy passionfruit, and fresh orange juice."
         },
         "nl": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & groen",
           "tag": "Vitamine C",
           "flavor": "Mango · Passievrucht · Sinaasappel",
           "desc": "Zonnige tropische smoothie van rijpe mango, frisse passievrucht en vers sinaasappelsap."
@@ -183,13 +206,13 @@
           "desc": "Sättigender Schoko-Erdnuss-Smoothie mit Rohkakao und Mandeldrink – ideal als Frühstück oder Snack."
         },
         "en": {
-          "category": "Protein-Smoothies",
+          "category": "Protein smoothies",
           "tag": "35 g protein",
           "flavor": "Cocoa · Peanut · Almond",
           "desc": "Filling chocolate-peanut smoothie with raw cocoa and almond drink – great for breakfast or a snack."
         },
         "nl": {
-          "category": "Protein-Smoothies",
+          "category": "Eiwitsmoothies",
           "tag": "35 g eiwit",
           "flavor": "Cacao · Pinda · Amandel",
           "desc": "Vullende chocolade-pindasmoothie met rauwe cacao en amandeldrank – ideaal als ontbijt of snack."
@@ -215,13 +238,13 @@
           "desc": "Leicht und frisch mit grünem Apfel, Babyspinat, Grünkohl und einem Spritzer Zitrone."
         },
         "en": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & greens",
           "tag": "Fiber",
           "flavor": "Kale · Apple · Lemon",
           "desc": "Light and crisp with green apple, baby spinach, kale, and a splash of lemon."
         },
         "nl": {
-          "category": "Frucht & Grün",
+          "category": "Fruit & groen",
           "tag": "Vezels",
           "flavor": "Boerenkool · Appel · Citroen",
           "desc": "Licht en fris met groene appel, babyspinazie, boerenkool en een scheutje citroen."
@@ -247,13 +270,13 @@
           "desc": "Dickflüssige Açaí-Bowl getoppt mit knusprigem Granola, Chiasamen und frischen Beeren."
         },
         "en": {
-          "category": "Bowls & Extras",
+          "category": "Bowls & extras",
           "tag": "Spoon bowl",
           "flavor": "Açaí · Crunchy granola · Chia",
           "desc": "Thick açaí bowl topped with crunchy granola, chia seeds, and fresh berries."
         },
         "nl": {
-          "category": "Bowls & Extras",
+          "category": "Bowls & extra's",
           "tag": "Lepelbowl",
           "flavor": "Açaí · Krokante granola · Chia",
           "desc": "Dikke açaíbowl met krokante granola, chiazaad en verse bessen."
