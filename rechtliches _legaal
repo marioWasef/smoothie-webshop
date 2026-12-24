@@ -1,0 +1,23 @@
+Du kannst nicht einfach „einfach loslegen“ – für einen echten Smoothie-Shop in den Niederlanden brauchst du zwingend ein paar Anmeldungen und musst vor allem den Namen prüfen, damit du keine Abmahnung riskierst.
+
+1. Ist „Berry Boost“ geschützt / gibt es ihn in NL schon?
+ * Urheberrecht vs. Markenrecht: Kurze Namen wie „Berry Boost“ sind in der Regel nicht durch das Urheberrecht geschützt, können aber als Marke (Wortmarke) für Getränke, Lebensmittel oder Gastronomie (Nizza-Klassen 29, 30, 32, 43) oder als Handelsname (handelsnaam) geschützt sein.
+ * Wie du es für NL sicher prüfst (bevor du druckst oder die Domain kaufst):
+   * BOIP (Benelux Office for Intellectual Property): Suche im Markenregister der Benelux-Länder nach „Berry Boost“ (und ähnlichen Schreibweisen wie „BerryBoost“).
+   * KVK Handelsregister: Prüfe auf kvk.nl, ob es in den Niederlanden schon ein Unternehmen mit dem Handelsnamen „Berry Boost“ gibt – vor allem in deiner Region oder Branche.
+   * Domain & Socials: Prüfe, ob berryboost.nl / berryboost.com und Instagram/TikTok noch frei sind.
+(Hinweis: Ich habe hier gerade keine Live-Abfrage im BOIP- oder KVK-Register gemacht – prüf beide Portale direkt selbst, um sicher zu sein.)
+
+
+2. Welcher Papierkram ist in den Niederlanden nötig?
+ * KVK-Eintragung (Handelsregister): Sobald du regelmäßig und mit Gewinnabsicht verkaufst, musst du dich als eenmanszaak (oder andere Rechtsform) bei der KVK anmelden. Dabei wirst du automatisch für die BTW (Umsatzsteuer) beim Belastingdienst registriert.
+ * Lebensmittelsicherheit (NVWA / Hygiënecode): Wenn du frische Smoothies herstellst und verkaufst, musst du nach HACCP-Richtlinien bzw. dem niederländischen Hygiënecode voor de horeca arbeiten (Kühlkette, Reinigung, Allergenkennzeichnung).
+ * Gemeinde & Standort:
+   * Reiner Online-Shop / Lieferung: Prüfe den omgevingsplan (Bebauungsplan) deiner Wohnadresse in Almere, ob du von zu Hause aus gewerblich produzieren/lagern darfst (oft braucht man für die Lebensmittelzubereitung eine abgenommene Küche oder mietet eine dark kitchen).
+   * Fester Laden: Omgevingsvergunning, ggf. exploitatievergunning der Gemeinde.
+ * Webshop-Pflichtangaben: Impressum/Kontaktdaten (KVK-Nummer, BTW-ID), AGB (algemene voorwaarden), Datenschutzerklärung (AVG/DSGVO) und Widerrufsrecht (bei verderblichen Lebensmitteln oft ausgeschlossen, muss aber klar angegeben sein).
+
+
+3. Was du jetzt sofort machen kannst (ohne Risiko)
+ * Deine Webseite als Prototyp mit catalog.json und Cloudflare Pages weiterbauen (am besten noch ohne echtes Bezahlen/Live-Verkauf).
+ * Parallel BOIP + KVK für „Berry Boost“ prüfen – falls der Name schon belegt ist, kannst du ihn in deinem catalog.json/HTML jetzt noch in 2 Minuten ändern, bevor du Geld in Logos, Becher oder eine Domain steckst.
