@@ -4,6 +4,38 @@
   "deliveryFeeCents": 390,
   "items": [
     {
+      "id": 8,
+      "name": "Nuss-Bombe",
+      "category": "neu Nussig",
+      "amountCents": 590,
+      "bg": "from-pink-100 to-rose-100",
+      "colors": [
+        "#fb7185",
+        "#9333ea",
+        "#fda4af"
+      ],
+      "i18n": {
+        "de": {
+          "category": "neu Nussig",
+          "tag": "Neu NussBombe",
+          "flavor": "Neu Nuss Bombe",
+          "desc": "nussiger Geschmack - cremig mit nougat und caramel"
+        },
+        "en": {
+          "category": "neu Nussig",
+          "tag": "nutty experience",
+          "flavor": "New Nut Bomb",
+          "desc": "Nutty flavor – creamy with nougat and caramel"
+        },
+        "nl": {
+          "category": "neu Nussig",
+          "tag": "Nieuw",
+          "flavor": "New Noten Bomb",
+          "desc": "Nootachtige smaak – romig met noga en karamel"
+        }
+      }
+    },
+    {
       "id": 7,
       "name": "Soda crash",
       "category": "Fruchtig & Spritzig",
