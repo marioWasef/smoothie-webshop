@@ -626,11 +626,7 @@
       }).join("");
     }
 
-	function setCategory(cat) {
-	  activeCategory = cat;
-	  renderCategoryNav();
-	  renderProducts();
-	}
+
 
 
 
@@ -662,7 +658,11 @@
 	  });
 	}
 
-
+	function setCategory(cat) {
+	  activeCategory = cat;
+	  renderCategoryNav();
+	  renderProducts();
+	}
 
 
     function resetFilters() { searchQuery = ""; searchDesktop.value = ""; searchMobile.value = ""; setCategory("Alle"); }
