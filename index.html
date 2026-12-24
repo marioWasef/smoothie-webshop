@@ -499,7 +499,6 @@
     const emptyResetBtn = document.getElementById("empty-reset-btn");
     const searchDesktop = document.getElementById("search-desktop");
     const searchMobile = document.getElementById("search-mobile");
-    const catBtns = document.querySelectorAll(".cat-btn");
     const langSelect = document.getElementById("lang-select");
 
     function showToast(text) {
@@ -566,7 +565,7 @@
       searchDesktop.placeholder = tr.searchPlaceholder;
       searchMobile.placeholder = tr.searchPlaceholder;
       document.getElementById("cart-label").textContent = tr.cartLabel;
-      catBtns.forEach((btn) => { btn.textContent = tr.categories[btn.dataset.category] || btn.dataset.category; });
+	  renderCategoryNav();
       document.getElementById("hero-badge").textContent = tr.heroBadge;
       document.getElementById("hero-title").textContent = tr.heroTitle;
       document.getElementById("hero-sub").textContent = tr.heroSub;
@@ -627,14 +626,44 @@
       }).join("");
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      catBtns.forEach((btn) => {
-        const active = btn.dataset.category === cat;
-        btn.className = active ? "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white transition" : "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
-      });
-      renderProducts();
-    }
+	function setCategory(cat) {
+	  activeCategory = cat;
+	  renderCategoryNav();
+	  renderProducts();
+	}
+
+
+
+	function renderCategoryNav() {
+	  const nav = document.querySelector('nav[aria-label="Kategorien"]');
+	  if (!nav) return;
+
+	  const tr = t();
+	  const uniqueCats = [...new Set(smoothies.map((s) => s.category).filter(Boolean))];
+	  const cats = ["Alle", ...uniqueCats];
+
+	  nav.innerHTML = cats.map((cat) => {
+		const active = activeCategory === cat;
+		const sampleItem = smoothies.find((s) => s.category === cat);
+		const i18nCat = sampleItem ? t().items?.[sampleItem.id]?.category : null;
+		const label = cat === "Alle"
+		  ? (tr.categories?.["Alle"] || "Alle")
+		  : (i18nCat || tr.categories?.[cat] || cat);
+
+		const cls = active
+		  ? "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-600 text-white transition"
+		  : "cat-btn shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition";
+
+		return `<button type="button" data-category="${cat}" class="${cls}">${label}</button>`;
+	  }).join("");
+
+	  nav.querySelectorAll(".cat-btn").forEach((btn) => {
+		btn.addEventListener("click", () => setCategory(btn.dataset.category));
+	  });
+	}
+
+
+
 
     function resetFilters() { searchQuery = ""; searchDesktop.value = ""; searchMobile.value = ""; setCategory("Alle"); }
     function addToCart(id) {
@@ -709,9 +738,7 @@
     }
     function closeModal() { modal.classList.add("hidden"); modal.classList.remove("flex"); selectedId = null; }
     const infoModal = document.getElementById("info-modal");
-
     langSelect.addEventListener("change", () => { currentLang = I18N[langSelect.value] ? langSelect.value : "de"; localStorage.setItem(LANG_KEY, currentLang); applyLanguage(); });
-    catBtns.forEach((b) => b.addEventListener("click", () => setCategory(b.dataset.category)));
     const onSearch = (e) => { searchQuery = e.target.value; searchDesktop.value = searchQuery; searchMobile.value = searchQuery; renderProducts(); };
     searchDesktop.addEventListener("input", onSearch); searchMobile.addEventListener("input", onSearch);
     resetBtn.addEventListener("click", resetFilters); emptyResetBtn.addEventListener("click", resetFilters);
@@ -861,6 +888,7 @@
         }
 
         if (typeof renderProducts === "function") renderProducts();
+		if (typeof renderCategoryNav === "function") renderCategoryNav();
         if (typeof renderCart === "function") renderCart();
       } catch (_) {}
     }
@@ -868,6 +896,7 @@
     loadUserDatabase();
     applyLanguage();
     syncCatalogFromJson();
+	renderCategoryNav();
   </script>
 </body>
 </html>
